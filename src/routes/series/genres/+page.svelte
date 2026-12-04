@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { ChevronLeft, Pencil, Check, X, Trash2, CaseUpper } from '@lucide/svelte';
+	import { ArrowLeft, Pencil, Check, X, Trash2, CaseUpper } from '@lucide/svelte';
 	import { deleteGenre, getGenresWithCounts, updateGenre } from '#lib/remote/genre.remote.js';
 	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
 	import { createRemoteActionHandler } from '#lib/client/form-handlers.js';
@@ -75,11 +75,11 @@
 	<div class="flex items-center gap-2">
 		<a
 			href={resolve('series')}
-			class="btn preset-tonal"
+			class="btn btn-icon shrink-0 preset-tonal"
 			aria-label={m.common_back()}
 			title={m.common_back()}
 		>
-			<ChevronLeft class="size-4" />
+			<ArrowLeft class="size-4" />
 		</a>
 		<div class="flex w-full items-center">
 			<h1 class="text-2xl font-bold">{m.genre_admin_title()}</h1>
@@ -93,7 +93,7 @@
 			{:else}
 				<ul class="grid grid-cols-1 gap-2 lg:grid-cols-2 xl:grid-cols-3">
 					{#each genres as entry (entry.id)}
-						<li class="flex flex-wrap items-center gap-2 rounded-base preset-tonal p-2">
+						<li class="flex flex-wrap items-center gap-2 card preset-filled-surface-100-900 p-2">
 							{#if editingId === entry.id}
 								<input
 									class="input min-w-32 flex-1"
@@ -126,14 +126,11 @@
 							{:else}
 								<span class="min-w-0 flex-1 truncate font-medium">{entry.name}</span>
 								{#if entry.seriesCount === 0}
-									<span class="btn cursor-default preset-filled-primary-500">
+									<span class="badge preset-filled-primary-500">
 										{m.genre_admin_unused()}
 									</span>
 								{/if}
-								<span
-									class="btn btn-icon cursor-default preset-tonal"
-									title={m.genre_admin_col_series()}
-								>
+								<span class="badge preset-tonal tabular-nums" title={m.genre_admin_col_series()}>
 									{entry.seriesCount}
 								</span>
 								<button

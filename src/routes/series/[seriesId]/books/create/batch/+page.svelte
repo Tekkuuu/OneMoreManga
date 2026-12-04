@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import { ChevronLeft, Dot, Plus, Trash2 } from '@lucide/svelte';
+	import { ArrowLeft, Plus, Trash2 } from '@lucide/svelte';
 	import { book } from '#lib/shared/validation/index.js';
 	import type { BookStatus, CreateBooksBatch, ReadStatus } from '#lib/shared/validation/book.js';
 	import { createBooksBatch } from '#lib/remote/books.remote.js';
@@ -204,20 +204,19 @@
 </script>
 
 <div class="container flex flex-col gap-2">
-	<div class="flex items-center gap-2">
-		<a
-			href={resolve(`series/${data.seriesInfo.id}`)}
-			class="btn preset-tonal"
-			aria-label={m.common_cancel()}
-			title={m.common_cancel()}
-		>
-			<ChevronLeft class="size-4" />
-		</a>
-		<div class="flex w-full items-center">
+	<div class="space-y-1">
+		<div class="flex items-center gap-2">
+			<a
+				href={resolve(`series/${data.seriesInfo.id}`)}
+				class="btn btn-icon shrink-0 preset-tonal"
+				aria-label={m.common_cancel()}
+				title={m.common_cancel()}
+			>
+				<ArrowLeft class="size-4" />
+			</a>
 			<h1 class="text-2xl font-bold">{m.dialog_book_batch_title()}</h1>
-			<Dot />
-			<p class="text-2xl font-bold">{data.seriesInfo.title}</p>
 		</div>
+		<p class="truncate text-sm text-surface-500">{data.seriesInfo.title}</p>
 	</div>
 
 	<div class="">

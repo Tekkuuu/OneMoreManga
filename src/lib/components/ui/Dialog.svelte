@@ -58,7 +58,7 @@
 			class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4"
 		>
 			<Dialog.Content
-				class="card bg-surface-100-900 {maxWidthClass ??
+				class="card preset-filled-surface-100-900 {maxWidthClass ??
 					sizeClasses[
 						size
 					]} flex max-h-[calc(100dvh-2rem)] w-full flex-1 flex-col space-y-2 overflow-hidden p-4"

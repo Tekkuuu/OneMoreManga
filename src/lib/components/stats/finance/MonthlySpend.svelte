@@ -180,7 +180,7 @@
 {#await data}
 	<section class="space-y-2 card preset-filled-surface-100-900 p-2" aria-busy="true">
 		<div class="flex items-center gap-2">
-			<ChartColumnBig class="size-4" />
+			<ChartColumnBig class="size-5 shrink-0" />
 			<div class="skeleton h-5 w-48"></div>
 		</div>
 		<div class="skeleton h-56 w-full"></div>
@@ -189,8 +189,8 @@
 	{#if spend.currencies.length === 0}
 		<section class="card preset-filled-surface-100-900 p-2">
 			<div class="mb-1 flex items-center gap-2">
-				<ChartColumnBig class="size-4" />
-				<h2 class="text-base font-semibold">{m.stats_monthly_title()}</h2>
+				<ChartColumnBig class="size-5 shrink-0" />
+				<h2 class="text-lg font-semibold">{m.stats_monthly_title()}</h2>
 			</div>
 			<p class="text-sm text-surface-500">{m.stats_monthly_no_data()}</p>
 		</section>
@@ -204,8 +204,8 @@
 		<section class="card preset-filled-surface-100-900 p-2">
 			<div class="mb-2 flex flex-wrap items-center justify-between gap-2">
 				<div class="flex min-w-0 items-center gap-2">
-					<ChartColumnBig class="size-4 shrink-0" />
-					<h2 class="truncate text-base font-semibold">{m.stats_monthly_title()}</h2>
+					<ChartColumnBig class="size-5 shrink-0" />
+					<h2 class="truncate text-lg font-semibold">{m.stats_monthly_title()}</h2>
 				</div>
 				{#if spend.currencies.length > 1}
 					<div
@@ -291,7 +291,7 @@
 
 					<div class="mb-2 grid auto-rows-fr grid-cols-2 gap-2 lg:grid-cols-4">
 						<article
-							class="flex min-w-0 flex-col gap-1 rounded-lg bg-primary-500/10 p-2 ring-1 ring-primary-500/30"
+							class="flex min-w-0 flex-col gap-1 rounded-base bg-primary-500/10 p-2 ring-1 ring-primary-500/30"
 						>
 							<span class="truncate text-xs font-medium text-primary-700-300">
 								{m.stats_monthly_avg_title()}
@@ -301,7 +301,7 @@
 							</p>
 							<span class="truncate text-xs leading-tight text-surface-500">{range}</span>
 						</article>
-						<article class="flex min-w-0 flex-col gap-1 rounded-lg bg-surface-200-800 p-2">
+						<article class="flex min-w-0 flex-col gap-1 rounded-base bg-surface-200-800 p-2">
 							<span class="truncate text-xs font-medium text-surface-500">
 								{m.stats_monthly_avg_books()}
 							</span>
@@ -309,7 +309,7 @@
 								{formatter.format(booksTotal / monthCount)}
 							</p>
 						</article>
-						<article class="flex min-w-0 flex-col gap-1 rounded-lg bg-surface-200-800 p-2">
+						<article class="flex min-w-0 flex-col gap-1 rounded-base bg-surface-200-800 p-2">
 							<span class="truncate text-xs font-medium text-surface-500">
 								{m.stats_monthly_avg_fees()}
 							</span>
@@ -319,7 +319,7 @@
 								{formatter.format(feesTotal / monthCount)}
 							</p>
 						</article>
-						<article class="flex min-w-0 flex-col gap-1 rounded-lg bg-surface-200-800 p-2">
+						<article class="flex min-w-0 flex-col gap-1 rounded-base bg-surface-200-800 p-2">
 							<span class="truncate text-xs font-medium text-surface-500">
 								{m.stats_monthly_avg_savings()}
 							</span>
@@ -392,7 +392,7 @@
 							{#key `${currency.currency}:${startKey}:${endKey}`}
 								<Accordion defaultValue={[groups[0].year]} collapsible class="space-y-2">
 									{#each groups as group (group.year)}
-										<Accordion.Item value={group.year} class="rounded-lg bg-surface-200-800">
+										<Accordion.Item value={group.year} class="rounded-base bg-surface-200-800">
 											<Accordion.ItemTrigger
 												class="flex w-full items-center justify-between gap-2 p-2 text-left"
 											>
@@ -425,7 +425,7 @@
 					<p class="mt-2 text-sm text-surface-500">{m.stats_monthly_no_range_data()}</p>
 				{/if}
 			{:else}
-				<div class="flex h-60 items-center justify-center rounded-lg bg-surface-200-800">
+				<div class="flex h-60 items-center justify-center rounded-base bg-surface-200-800">
 					<p class="text-sm text-surface-500">{m.stats_monthly_no_data()}</p>
 				</div>
 			{/if}
@@ -438,7 +438,7 @@
 						<CalendarX class="size-4" />
 						{m.stats_monthly_unknown_title()}
 					</h3>
-					<div class="flex flex-wrap items-center gap-2 rounded-lg bg-surface-200-800 p-2">
+					<div class="flex flex-wrap items-center gap-2 rounded-base bg-surface-200-800 p-2">
 						<p class="text-lg leading-tight font-bold wrap-break-word tabular-nums">
 							{formatter.format(unknown.bookCost)}
 						</p>
@@ -459,8 +459,8 @@
 {:catch}
 	<section class="card preset-filled-surface-100-900 p-2">
 		<div class="mb-1 flex items-center gap-2">
-			<ChartColumnBig class="size-4" />
-			<h2 class="text-base font-semibold">{m.stats_monthly_title()}</h2>
+			<ChartColumnBig class="size-5 shrink-0" />
+			<h2 class="text-lg font-semibold">{m.stats_monthly_title()}</h2>
 		</div>
 		<p class="text-sm text-surface-500">{m.stats_finance_error()}</p>
 		<button type="button" class="mt-2 btn preset-filled-primary-500 btn-sm" onclick={retry}>

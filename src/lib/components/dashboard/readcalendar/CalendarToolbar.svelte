@@ -18,7 +18,7 @@
 <header class="flex flex-wrap items-center justify-between gap-2">
 	<div class="flex min-w-0 items-center gap-2">
 		<CalendarDays class="size-5 shrink-0" />
-		<h2 id="reading-calendar-title" class="truncate text-xl font-semibold">
+		<h2 id="reading-calendar-title" class="truncate text-lg font-semibold">
 			{m.dashboard_calendar_title()}
 		</h2>
 	</div>

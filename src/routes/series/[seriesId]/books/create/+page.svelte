@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import { ChevronLeft } from '@lucide/svelte';
+	import { ArrowLeft } from '@lucide/svelte';
 	import { book } from '#lib/shared/validation/index.js';
 	import type { CreateBook } from '#lib/shared/validation/book.js';
 	import { createBook } from '#lib/remote/books.remote.js';
@@ -96,11 +96,11 @@
 		<div class="flex items-center gap-2">
 			<a
 				href={resolve(`series/${data.seriesInfo.id}`)}
-				class="btn preset-tonal btn-sm"
+				class="btn btn-icon shrink-0 preset-tonal"
 				aria-label={m.common_cancel()}
 				title={m.common_cancel()}
 			>
-				<ChevronLeft class="size-4" />
+				<ArrowLeft class="size-4" />
 			</a>
 			<h1 class="text-2xl font-bold">{m.dialog_book_add_title()}</h1>
 		</div>
@@ -115,18 +115,18 @@
 
 		<!-- Left sidebar: Cover -->
 		<aside class="space-y-2 card preset-filled-surface-100-900 p-2 lg:sticky lg:top-2">
-			<h2 class="text-base font-semibold">{m.book_form_step_cover()}</h2>
+			<h2 class="text-lg font-semibold">{m.book_form_step_cover()}</h2>
 
 			<div class="mx-auto w-full max-w-44 lg:max-w-none">
 				{#if coverPreview}
 					<img
 						src={coverPreview}
 						alt={m.form_file_upload_preview_alt()}
-						class="aspect-2/3 w-full rounded object-cover shadow-md"
+						class="aspect-2/3 w-full rounded-base object-cover shadow-md"
 					/>
 				{:else}
 					<div
-						class="flex aspect-2/3 w-full items-center justify-center rounded border border-dashed border-surface-400-600 bg-surface-200-800/50 p-4 text-center text-sm text-surface-500"
+						class="flex aspect-2/3 w-full items-center justify-center rounded-base border border-dashed border-surface-400-600 bg-surface-200-800/50 p-4 text-center text-sm text-surface-500"
 					>
 						{m.book_form_review_no_cover()}
 					</div>
@@ -170,7 +170,7 @@
 		<div class="space-y-2">
 			<!-- Details -->
 			<section class="space-y-2 card preset-filled-surface-100-900 p-2">
-				<h2 class="text-base font-semibold">{m.book_form_step_details()}</h2>
+				<h2 class="text-lg font-semibold">{m.book_form_step_details()}</h2>
 				<div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
 					<label class="label">
 						<span class="label-text">{m.form_book_cu_volume_label()}</span>
@@ -226,7 +226,7 @@
 
 			<!-- Purchase -->
 			<section class="space-y-2 card preset-filled-surface-100-900 p-2">
-				<h2 class="text-base font-semibold">{m.book_form_step_purchase()}</h2>
+				<h2 class="text-lg font-semibold">{m.book_form_step_purchase()}</h2>
 				<div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
 					<label class="label">
 						<span class="label-text">{m.form_book_cu_paid_label()}</span>
@@ -288,7 +288,7 @@
 			<!-- Reading progress (only for Owned books) -->
 			{#if statusValue === 'Owned'}
 				<section class="space-y-2 card preset-filled-surface-100-900 p-2">
-					<h2 class="text-base font-semibold">{m.book_progress_section_title()}</h2>
+					<h2 class="text-lg font-semibold">{m.book_progress_section_title()}</h2>
 					<div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
 						<label class="label">
 							<span class="label-text">{m.form_book_cu_startedat_label()}</span>

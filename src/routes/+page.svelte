@@ -150,7 +150,9 @@
 						<Marquee.Content {index}>
 							{#each kpiMarquee as item (item.label)}
 								{@const KPIIcon = item.icon}
-								<div class="flex items-center gap-2 card bg-surface-100-900 p-2 whitespace-nowrap">
+								<div
+									class="flex items-center gap-2 card preset-filled-surface-100-900 p-2 whitespace-nowrap"
+								>
 									<span><KPIIcon /></span>
 									<span>{item.label}</span>
 									<span class="font-medium text-primary-500">{item.stat}</span>
@@ -168,7 +170,7 @@
 	<section class="space-y-2 card preset-filled-surface-100-900 p-2">
 		<div class="flex items-center gap-2">
 			<BookCheck class="size-5" />
-			<h2 class="text-xl font-semibold">{m.dashboard_widget_readprogress()}</h2>
+			<h2 class="text-lg font-semibold">{m.dashboard_widget_readprogress()}</h2>
 			<RandomBookPicker buttonClass="ml-auto btn preset-filled-primary-500" />
 		</div>
 		<Progress value={percentage}>
@@ -194,7 +196,7 @@
 	<section class="space-y-2 card preset-filled-surface-100-900 p-2">
 		<div class="flex items-center gap-2">
 			<BookOpen class="size-5" />
-			<h2 class="text-xl font-semibold">
+			<h2 class="text-lg font-semibold">
 				{m.dashboard_widget_reading_title()}
 			</h2>
 		</div>
@@ -278,7 +280,7 @@
 	<section class="space-y-2 card preset-filled-surface-100-900 p-2">
 		<div class="flex items-center gap-2">
 			<ShoppingBag class="size-5" />
-			<h2 class="text-xl font-semibold">
+			<h2 class="text-lg font-semibold">
 				{m.dashboard_widget_ordered_title()}
 			</h2>
 		</div>
@@ -363,7 +365,7 @@
 	<section class="space-y-2 card preset-filled-surface-100-900 p-2">
 		<div class="flex items-center gap-2">
 			<BookMarked class="size-5" />
-			<h2 class="text-xl font-semibold">{m.dashboard_widget_toread_title()}</h2>
+			<h2 class="text-lg font-semibold">{m.dashboard_widget_toread_title()}</h2>
 			{#if data.unread.length > 0}
 				<span class="text-sm text-surface-500">({data.unread.length})</span>
 			{/if}

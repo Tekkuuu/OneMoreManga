@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import { ChevronLeft, Plus, Trash2 } from '@lucide/svelte';
+	import { ArrowLeft, Plus, Trash2 } from '@lucide/svelte';
 	import { series as seriesValidation } from '#lib/shared/validation/index.js';
 	import type { CreateSeriesBatch } from '#lib/shared/validation/series.js';
 	import { createSeriesBatch } from '#lib/remote/series.remote.js';
@@ -125,11 +125,11 @@
 	<div class="flex items-center gap-2">
 		<a
 			href={resolve('series')}
-			class="btn preset-tonal"
+			class="btn btn-icon shrink-0 preset-tonal"
 			aria-label={m.common_cancel()}
 			title={m.common_cancel()}
 		>
-			<ChevronLeft class="size-4" />
+			<ArrowLeft class="size-4" />
 		</a>
 		<div class="flex w-full items-center">
 			<h1 class="text-2xl font-bold">{m.dialog_series_batch_title()}</h1>

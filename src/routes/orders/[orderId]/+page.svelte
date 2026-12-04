@@ -280,7 +280,7 @@
 				<Portal>
 					<Menu.Positioner>
 						<Menu.Content
-							class="z-50 flex w-48 flex-col gap-1 card border border-surface-200-800 bg-surface-50-950 p-2 shadow-xl"
+							class="z-50 flex w-48 flex-col gap-1 rounded-base border border-surface-200-800 preset-filled-surface-50-950 p-2 shadow-xl"
 						>
 							<Menu.Item
 								value="remove"
@@ -299,13 +299,17 @@
 
 <div class="container">
 	<div class="flex flex-col gap-2">
-		<a href={resolve('orders')} class="btn self-start preset-tonal">
+		<a
+			href={resolve('orders')}
+			class="btn btn-icon self-start preset-tonal"
+			aria-label={m.orders_title()}
+			title={m.orders_title()}
+		>
 			<ArrowLeft class="size-4" />
-			{m.orders_title()}
 		</a>
 
 		{#if order}
-			<section class="space-y-2 card bg-surface-100-900 p-2">
+			<section class="space-y-2 card preset-filled-surface-100-900 p-2">
 				<div class="flex flex-wrap items-start justify-between gap-2">
 					<div class="space-y-1">
 						<h1 class="text-2xl font-bold">
@@ -350,7 +354,7 @@
 							<Portal>
 								<Menu.Positioner>
 									<Menu.Content
-										class="z-50 flex w-48 flex-col gap-1 card border border-surface-200-800 bg-surface-50-950 p-2 shadow-xl"
+										class="z-50 flex w-48 flex-col gap-1 rounded-base border border-surface-200-800 preset-filled-surface-50-950 p-2 shadow-xl"
 									>
 										<Menu.Item
 											value="edit"
@@ -374,18 +378,18 @@
 				</div>
 
 				{#if order.note}
-					<div class="flex items-center gap-2 rounded-container preset-tonal p-2 text-sm">
+					<div class="flex items-center gap-2 rounded-base preset-tonal p-2 text-sm">
 						<FileText class="size-4 shrink-0" />
 						<p>{order.note}</p>
 					</div>
 				{/if}
 			</section>
 
-			<section class="flex flex-col gap-2 card bg-surface-100-900 p-2">
+			<section class="flex flex-col gap-2 card preset-filled-surface-100-900 p-2">
 				<div class="flex items-center justify-between gap-2">
 					<div class="flex items-center gap-2">
-						<ShoppingBag />
-						<h1 class="text-2xl font-bold">{m.order_orderid_books_title()}</h1>
+						<ShoppingBag class="size-5 shrink-0" />
+						<h2 class="text-lg font-semibold">{m.order_orderid_books_title()}</h2>
 					</div>
 					<button type="button" class="btn preset-filled btn-sm" onclick={toggleItemForm}>
 						{#if addItemOpen}
@@ -469,7 +473,7 @@
 				<div class="ml-auto">
 					<h3 class="text-xl font-bold">
 						{#if itemsBaseTotal !== itemsPaidTotal}
-							<span class="text-success-500">{itemsPaidTotal}</span>
+							<span class="text-success-500">{itemsPaidTotal.toFixed(2)}</span>
 							{order.currencyCode} (
 							<span class="text-error-500 line-through">{itemsBaseTotal.toFixed(2)}</span>
 							)
@@ -480,11 +484,11 @@
 				</div>
 			</section>
 
-			<section class="card bg-surface-100-900 p-2">
+			<section class="card preset-filled-surface-100-900 p-2">
 				<div class="mb-2 flex items-center justify-between gap-2">
 					<div class="flex items-center gap-2">
-						<Tags class="size-5" />
-						<h2 class="text-xl font-semibold">{m.order_orderid_discountsfees_title()}</h2>
+						<Tags class="size-5 shrink-0" />
+						<h2 class="text-lg font-semibold">{m.order_orderid_discountsfees_title()}</h2>
 					</div>
 					<button type="button" class="btn preset-filled btn-sm" onclick={toggleAdjustmentForm}>
 						{#if addAdjustmentOpen}
@@ -611,7 +615,7 @@
 										<Portal>
 											<Menu.Positioner>
 												<Menu.Content
-													class="z-50 flex w-56 flex-col gap-1 card border border-surface-200-800 bg-surface-50-950 p-2 shadow-xl"
+													class="z-50 flex w-48 flex-col gap-1 rounded-base border border-surface-200-800 preset-filled-surface-50-950 p-2 shadow-xl"
 												>
 													<Menu.Item
 														value="edit"
@@ -640,8 +644,8 @@
 				{/if}
 			</section>
 
-			<section class="card bg-surface-100-900 p-2">
-				<h2 class="mb-2 text-xl font-bold">{m.order_detail_summary_title()}</h2>
+			<section class="card preset-filled-surface-100-900 p-2">
+				<h2 class="mb-2 text-lg font-semibold">{m.order_detail_summary_title()}</h2>
 
 				<div class="ml-auto w-full max-w-xs space-y-1.5 text-sm tabular-nums">
 					<div class="flex items-center justify-between text-surface-600-400">

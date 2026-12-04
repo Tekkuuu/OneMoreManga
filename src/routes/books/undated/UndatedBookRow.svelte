@@ -64,7 +64,7 @@
 	<td class="text-right whitespace-nowrap">
 		<a
 			href={resolve(`series/${row.seriesId}/${row.id}`)}
-			class="btn h-10 preset-tonal"
+			class="btn btn-icon preset-tonal"
 			aria-label={m.books_undated_open_volume({
 				title: row.seriesTitle,
 				volumeNumber: row.volumeNumber

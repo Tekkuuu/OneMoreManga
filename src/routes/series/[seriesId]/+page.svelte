@@ -207,7 +207,7 @@
 		<Portal>
 			<Menu.Positioner>
 				<Menu.Content
-					class="z-50 mt-2 flex w-40 flex-col gap-1 rounded-base border border-surface-200-800 preset-filled-surface-50-950 p-2 shadow-xl"
+					class="z-50 flex w-48 flex-col gap-1 rounded-base border border-surface-200-800 preset-filled-surface-50-950 p-2 shadow-xl"
 				>
 					{#each bookValidation.bookStatusEnum.options as status (status)}
 						<Menu.Item
@@ -261,7 +261,7 @@
 		<Portal>
 			<Menu.Positioner>
 				<Menu.Content
-					class="z-50 mt-2 flex w-40 flex-col gap-1 rounded-base border border-surface-200-800 preset-filled-surface-50-950 p-2 shadow-xl"
+					class="z-50 flex w-48 flex-col gap-1 rounded-base border border-surface-200-800 preset-filled-surface-50-950 p-2 shadow-xl"
 				>
 					{#each bookValidation.readStatusEnum.options as rs (rs)}
 						<Menu.Item
@@ -304,7 +304,7 @@
 		<Portal>
 			<Menu.Positioner>
 				<Menu.Content
-					class="z-50 flex w-48 flex-col gap-1 card border border-surface-200-800 bg-surface-50-950 p-2 shadow-xl"
+					class="z-50 flex w-48 flex-col gap-1 rounded-base border border-surface-200-800 preset-filled-surface-50-950 p-2 shadow-xl"
 				>
 					<Menu.Item
 						value="edit"
@@ -327,15 +327,15 @@
 {/snippet}
 
 {#snippet listItem(book: (typeof books)[number])}
-	<div class="flex items-center gap-2 rounded-base preset-tonal p-2">
+	<div class="flex items-center gap-2 card preset-filled-surface-100-900 p-2">
 		<a href={resolve(`series/${data.seriesInfo.id}/${book.id}`)} class="shrink-0 hover:opacity-80">
 			<BookCover
 				src={coverSrc(book)}
 				alt={m.series_detail_cover_alt_volume({
 					volumeNumber: book.volumeNumber
 				})}
-				imgClass="h-12 w-9 rounded object-cover"
-				fallbackClass="h-12 w-9 rounded"
+				imgClass="h-12 w-9 rounded-base object-cover"
+				fallbackClass="h-12 w-9 rounded-base"
 			/>
 		</a>
 		<div class="min-w-0 flex-1 font-medium whitespace-nowrap">
@@ -365,11 +365,11 @@
 				alt={m.series_detail_cover_alt_volume({
 					volumeNumber: book.volumeNumber
 				})}
-				imgClass="aspect-2/3 w-full rounded object-cover shadow-md"
-				fallbackClass="aspect-2/3 w-full rounded shadow-md"
+				imgClass="aspect-2/3 w-full rounded-base object-cover shadow-md"
+				fallbackClass="aspect-2/3 w-full rounded-base shadow-md"
 			/>
 			<div
-				class="absolute top-0 left-0 hidden h-full w-full flex-col items-center justify-center gap-2 rounded bg-black/50 px-2 text-center text-white opacity-0 group-hover:flex group-hover:opacity-100"
+				class="absolute top-0 left-0 hidden h-full w-full flex-col items-center justify-center gap-2 rounded-base bg-black/50 px-2 text-center text-white opacity-0 group-hover:flex group-hover:opacity-100"
 			>
 				<span class="text-2xl font-bold">
 					{m.series_entry_volume({ volumeNumber: book.volumeNumber })}
@@ -411,7 +411,7 @@
 				<Portal>
 					<Menu.Positioner>
 						<Menu.Content
-							class="z-50 flex w-48 flex-col gap-1 card border border-surface-200-800 bg-surface-50-950 p-2 shadow-xl"
+							class="z-50 flex w-48 flex-col gap-1 rounded-base border border-surface-200-800 preset-filled-surface-50-950 p-2 shadow-xl"
 						>
 							<Menu.Item
 								value="edit"
@@ -448,7 +448,7 @@
 					{#each data.seriesGenres as genre (genre.id)}
 						<a
 							href={resolve(`series?genre=${genre.name.toLowerCase().trim()}`)}
-							class="rounded-full preset-filled-primary-500 px-3 py-1 text-base font-medium no-underline transition hover:brightness-110"
+							class="badge preset-filled-primary-500 no-underline transition hover:brightness-110"
 						>
 							{genre.name}
 						</a>
@@ -469,14 +469,14 @@
 				<Portal>
 					<Menu.Positioner>
 						<Menu.Content
-							class="z-50 mt-2 flex w-48 flex-col gap-2 rounded-base border border-surface-200-800 preset-filled-surface-50-950 p-2 shadow-xl"
+							class="z-50 flex w-48 flex-col gap-1 rounded-base border border-surface-200-800 preset-filled-surface-50-950 p-2 shadow-xl"
 						>
 							{#each series.seriesStatusEnum.options as status (status)}
 								<Menu.Item
 									value={status}
 									class={[
-										'cursor-pointer rounded-base p-2 hover:preset-filled-primary-100-900',
-										status === data.seriesInfo.status && 'preset-filled-primary-100-900'
+										'cursor-pointer rounded-base p-2 hover:preset-filled-primary-50-950',
+										status === data.seriesInfo.status && 'preset-filled-primary-50-950'
 									]}
 								>
 									{getSeriesStatusText(status)}

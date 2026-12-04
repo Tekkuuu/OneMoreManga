@@ -44,7 +44,7 @@
 {#await data}
 	<section class="space-y-2 card preset-filled-surface-100-900 p-2" aria-busy="true">
 		<div class="flex items-center gap-2">
-			<Wallet class="size-4" />
+			<Wallet class="size-5 shrink-0" />
 			<div class="skeleton h-5 w-40"></div>
 		</div>
 		<div class="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:grid-rows-2 xl:grid-cols-5 xl:grid-rows-1">
@@ -60,8 +60,8 @@
 	{#if spend.currencies.length === 0}
 		<section class="card preset-filled-surface-100-900 p-2">
 			<div class="mb-1 flex items-center gap-2">
-				<Wallet class="size-4" />
-				<h2 class="text-base font-semibold">{m.stats_finance_title()}</h2>
+				<Wallet class="size-5 shrink-0" />
+				<h2 class="text-lg font-semibold">{m.stats_finance_title()}</h2>
 			</div>
 			<p class="text-sm text-surface-500">{m.stats_finance_no_data()}</p>
 		</section>
@@ -85,8 +85,8 @@
 		<section class="card preset-filled-surface-100-900 p-2">
 			<div class="mb-2 flex flex-wrap items-center justify-between gap-2">
 				<div class="flex items-center gap-2">
-					<Wallet class="size-4 shrink-0" />
-					<h2 class="truncate text-base font-semibold">{m.stats_finance_title()}</h2>
+					<Wallet class="size-5 shrink-0" />
+					<h2 class="truncate text-lg font-semibold">{m.stats_finance_title()}</h2>
 				</div>
 				{#if spend.currencies.length > 1}
 					<div
@@ -184,8 +184,8 @@
 {:catch}
 	<section class="card preset-filled-surface-100-900 p-2">
 		<div class="mb-1 flex items-center gap-2">
-			<Wallet class="size-4" />
-			<h2 class="text-base font-semibold">{m.stats_finance_title()}</h2>
+			<Wallet class="size-5 shrink-0" />
+			<h2 class="text-lg font-semibold">{m.stats_finance_title()}</h2>
 		</div>
 		<p class="text-sm text-surface-500">{m.stats_finance_error()}</p>
 		<button type="button" class="mt-2 btn preset-filled-primary-500 btn-sm" onclick={retry}>

@@ -188,7 +188,7 @@
 		<Portal>
 			<Menu.Positioner>
 				<Menu.Content
-					class="z-50 flex w-48 flex-col gap-1 card border border-surface-200-800 bg-surface-50-950 p-2 shadow-xl"
+					class="z-50 flex w-48 flex-col gap-1 rounded-base border border-surface-200-800 preset-filled-surface-50-950 p-2 shadow-xl"
 				>
 					<Menu.Item
 						value="add-book"
@@ -219,14 +219,14 @@
 
 {#snippet listItem(series: SeriesEntry)}
 	<div
-		class="grid grid-cols-[2.25rem_1fr_auto] grid-rows-3 items-center gap-x-2 rounded-base preset-tonal p-2"
+		class="grid grid-cols-[2.25rem_1fr_auto] grid-rows-3 items-center gap-x-2 card preset-filled-surface-100-900 p-2"
 	>
 		<a href={resolve(`series/${series.id}`)} class="col-start-1 row-span-3">
 			<BookCover
 				src={series.latestVolume ? coverSrc(series.latestVolume) : null}
 				alt={m.series_cover_alt({ title: series.title })}
-				imgClass="h-12 w-9 rounded object-cover"
-				fallbackClass="h-12 w-9 rounded"
+				imgClass="h-12 w-9 rounded-base object-cover"
+				fallbackClass="h-12 w-9 rounded-base"
 			/>
 		</a>
 		<a
@@ -265,11 +265,11 @@
 			<BookCover
 				src={series.latestVolume ? coverSrc(series.latestVolume) : null}
 				alt={m.series_cover_alt({ title: series.title })}
-				imgClass="aspect-2/3 w-full rounded object-cover shadow-md"
-				fallbackClass="aspect-2/3 w-full rounded shadow-md"
+				imgClass="aspect-2/3 w-full rounded-base object-cover shadow-md"
+				fallbackClass="aspect-2/3 w-full rounded-base shadow-md"
 			/>
 			<div
-				class="absolute top-0 left-0 hidden h-full w-full flex-col items-center justify-center gap-1 rounded bg-black/50 px-2 text-center text-white opacity-0 group-hover:flex group-hover:opacity-100"
+				class="absolute top-0 left-0 hidden h-full w-full flex-col items-center justify-center gap-1 rounded-base bg-black/50 px-2 text-center text-white opacity-0 group-hover:flex group-hover:opacity-100"
 			>
 				<span class="line-clamp-2 text-sm font-bold">{series.title}</span>
 				<span class="line-clamp-1 text-xs opacity-90">
@@ -288,13 +288,15 @@
 {#snippet skeletonItem()}
 	{#if viewMode.value === 'grid'}
 		<div class="p-2">
-			<div class="aspect-2/3 w-full animate-pulse rounded bg-surface-200-800 shadow-md"></div>
+			<div class="aspect-2/3 w-full animate-pulse rounded-base bg-surface-200-800 shadow-md"></div>
 		</div>
 	{:else}
 		<div
-			class="grid grid-cols-[2.25rem_1fr_auto] grid-rows-[repeat(3,1.25rem)] items-center gap-x-2 rounded-base preset-tonal p-2"
+			class="grid grid-cols-[2.25rem_1fr_auto] grid-rows-[repeat(3,1.25rem)] items-center gap-x-2 card preset-filled-surface-100-900 p-2"
 		>
-			<div class="col-start-1 row-span-3 h-12 w-9 animate-pulse rounded bg-surface-300-700"></div>
+			<div
+				class="col-start-1 row-span-3 h-12 w-9 animate-pulse rounded-base bg-surface-300-700"
+			></div>
 
 			<div
 				class="col-start-2 row-start-1 h-3.5 w-2/3 animate-pulse rounded bg-surface-300-700"
@@ -313,26 +315,28 @@
 
 <div class="container flex flex-col gap-2">
 	<div class="flex min-w-0 flex-1 flex-col items-center justify-end gap-2 md:flex-row">
-		<CreateSeriesDialog triggerClass="btn preset-filled flex flex-1 items-center w-full md:w-fit">
-			<Plus class="size-4" />
-			{m.series_addnewseries()}
-		</CreateSeriesDialog>
+		<div class="flex w-full items-center gap-2 md:w-auto md:flex-1">
+			<CreateSeriesDialog triggerClass="btn preset-filled flex flex-1 items-center md:w-fit">
+				<Plus class="size-4" />
+				{m.series_addnewseries()}
+			</CreateSeriesDialog>
 
-		<a
-			href={resolve('series/create/batch')}
-			class="btn flex w-full flex-1 items-center preset-tonal md:w-fit"
-		>
-			<ListPlus class="size-4" />
-			{m.series_addnewbatch()}
-		</a>
-		<a
-			href={resolve('series/genres')}
-			class="btn btn-icon shrink-0 preset-tonal"
-			aria-label={m.genre_admin_title()}
-			title={m.genre_admin_title()}
-		>
-			<Tags class="size-4" />
-		</a>
+			<a
+				href={resolve('series/create/batch')}
+				class="btn flex flex-1 items-center preset-tonal md:w-fit"
+			>
+				<ListPlus class="size-4" />
+				{m.series_addnewbatch()}
+			</a>
+			<a
+				href={resolve('series/genres')}
+				class="btn btn-icon shrink-0 preset-tonal"
+				aria-label={m.genre_admin_title()}
+				title={m.genre_admin_title()}
+			>
+				<Tags class="size-4" />
+			</a>
+		</div>
 		<div class="flex w-full items-center gap-2 md:w-fit">
 			<div class="w-full md:max-w-sm">
 				<SearchHelpPopover

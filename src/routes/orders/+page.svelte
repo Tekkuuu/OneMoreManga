@@ -162,7 +162,7 @@
 
 {#snippet listItem(orderEntry: OrderEntry)}
 	<div
-		class="flex items-center gap-2 card bg-surface-100-900 p-2 hover:preset-filled-surface-200-800"
+		class="flex items-center gap-2 card preset-filled-surface-100-900 p-2 hover:preset-filled-surface-200-800"
 	>
 		<a href={resolve(`orders/${orderEntry.id}`)} class="flex flex-1 flex-col gap-1">
 			<div class="flex items-center justify-between gap-2">
@@ -196,7 +196,7 @@
 			<Portal>
 				<Menu.Positioner>
 					<Menu.Content
-						class="z-50 flex w-48 flex-col gap-1 card border border-surface-200-800 bg-surface-50-950 p-2 shadow-xl"
+						class="z-50 flex w-48 flex-col gap-1 rounded-base border border-surface-200-800 preset-filled-surface-50-950 p-2 shadow-xl"
 					>
 						<Menu.Item
 							value="edit"
@@ -220,7 +220,7 @@
 {/snippet}
 
 {#snippet skeletonItem()}
-	<div class="flex items-center gap-2 card bg-surface-100-900 p-2">
+	<div class="flex items-center gap-2 card preset-filled-surface-100-900 p-2">
 		<div class="flex flex-1 flex-col gap-1">
 			<div class="flex items-center justify-between gap-2">
 				<div class="h-5 w-28 animate-pulse rounded bg-surface-300-700"></div>

@@ -99,15 +99,13 @@
 </script>
 
 {#snippet planItem(book: PlannedReadingItem)}
-	<div
-		class="flex flex-wrap items-center gap-2 card rounded-base preset-filled-surface-100-900 p-2"
-	>
+	<div class="flex flex-wrap items-center gap-2 card preset-filled-surface-100-900 p-2">
 		<a href={resolve(`series/${book.seriesId}/${book.bookId}`)} class="shrink-0">
 			<BookCover
 				src={coverSrc(book)}
 				alt={m.series_detail_cover_alt_volume({ volumeNumber: book.volumeNumber })}
-				imgClass="h-10 w-7 rounded-sm object-cover"
-				fallbackClass="h-10 w-7 rounded-sm"
+				imgClass="h-10 w-7 rounded-base object-cover"
+				fallbackClass="h-10 w-7 rounded-base"
 			/>
 		</a>
 		<div class="min-w-0 flex-1">
@@ -154,8 +152,8 @@
 {/snippet}
 
 {#snippet skeletonItem()}
-	<div class="flex items-center gap-2 card rounded-base preset-filled-surface-100-900 p-2">
-		<div class="h-10 w-7 shrink-0 animate-pulse rounded-sm bg-surface-300-700"></div>
+	<div class="flex items-center gap-2 card preset-filled-surface-100-900 p-2">
+		<div class="h-10 w-7 shrink-0 animate-pulse rounded-base bg-surface-300-700"></div>
 		<div class="flex-1 space-y-2">
 			<div class="h-3.5 w-2/3 animate-pulse rounded bg-surface-300-700"></div>
 			<div class="h-3 w-1/2 animate-pulse rounded bg-surface-300-700"></div>
@@ -168,7 +166,7 @@
 	<header class="flex min-w-0 flex-wrap items-center justify-between gap-2">
 		<div class="flex min-w-0 items-center gap-2">
 			<CalendarDays class="size-5 shrink-0" />
-			<h1 class="truncate text-xl font-semibold">{m.books_queue_title()}</h1>
+			<h1 class="truncate text-2xl font-bold">{m.books_queue_title()}</h1>
 			{#if plannedQuery.current && books.length > 0}
 				<span class="shrink-0 rounded-base preset-tonal px-2 py-1 text-xs">
 					{m.books_queue_count({ count: books.length })}
@@ -177,10 +175,10 @@
 		</div>
 
 		<div class="flex flex-wrap items-center gap-2">
-			<RandomBookPicker />
+			<RandomBookPicker buttonClass="btn preset-tonal" />
 			<button
 				type="button"
-				class="btn flex items-center preset-filled"
+				class="btn flex items-center preset-filled-primary-500"
 				onclick={() => (addOpen = true)}
 			>
 				<Plus class="size-4" />

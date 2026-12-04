@@ -40,8 +40,8 @@
 		<BookCover
 			{src}
 			{alt}
-			imgClass="h-24 aspect-2/3 max-w-full rounded object-cover"
-			fallbackClass="h-24 aspect-2/3 max-w-full rounded"
+			imgClass="h-24 aspect-2/3 max-w-full rounded-base object-cover"
+			fallbackClass="h-24 aspect-2/3 max-w-full rounded-base"
 			label={noCoverLabel}
 		/>
 	</a>

@@ -63,16 +63,19 @@
 
 <div class="container min-w-0">
 	<div class="grid w-full gap-2">
-		<header class="flex flex-wrap items-center justify-between gap-2">
+		<header class="flex flex-wrap items-center gap-2">
+			<a
+				href={resolve('stats')}
+				class="btn btn-icon shrink-0 preset-tonal"
+				aria-label={m.books_undated_back()}
+				title={m.books_undated_back()}
+			>
+				<ArrowLeft class="size-4" />
+			</a>
 			<div class="flex min-w-0 items-center gap-2">
 				<CalendarX class="size-5 shrink-0" />
 				<h1 class="truncate text-2xl font-bold">{m.books_undated_title()}</h1>
 			</div>
-
-			<a href={resolve('stats')} class="btn preset-tonal btn-sm">
-				<ArrowLeft class="size-4" />
-				{m.books_undated_back()}
-			</a>
 		</header>
 
 		<p class="text-sm text-surface-500">{m.books_undated_description()}</p>

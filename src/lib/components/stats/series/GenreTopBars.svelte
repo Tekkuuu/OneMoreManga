@@ -2,7 +2,7 @@
 	import { BarChart, Labels, defaultChartPadding } from 'layerchart';
 	import { getSeriesGenreStats } from '#lib/remote/genre.remote.js';
 	import { m } from '#lib/paraglide/messages.js';
-	import { ChevronDown } from '@lucide/svelte';
+	import { ChevronDown, Tags } from '@lucide/svelte';
 
 	type BarRow = { name: string; seriesCount: number };
 
@@ -32,8 +32,11 @@
 <svelte:window bind:innerWidth={viewportWidth} />
 
 <div class="w-full card preset-filled-surface-100-900 p-2">
-	<div class="mb-2 flex justify-between">
-		<h2 class="text-lg font-bold">{m.stats_genre_top()}</h2>
+	<div class="mb-2 flex items-center justify-between gap-2">
+		<div class="flex min-w-0 items-center gap-2">
+			<Tags class="size-5 shrink-0" />
+			<h2 class="truncate text-lg font-semibold">{m.stats_genre_top()}</h2>
+		</div>
 		<button
 			type="button"
 			class="btn aspect-square preset-tonal btn-xs"
@@ -75,6 +78,6 @@
 	{:else if data.error}
 		<p class="py-4 text-center text-sm opacity-70">{m.error_description()}</p>
 	{:else}
-		<div class="h-48 animate-pulse rounded-lg bg-surface-200-800" aria-hidden="true"></div>
+		<div class="h-48 animate-pulse rounded-base bg-surface-200-800" aria-hidden="true"></div>
 	{/if}
 </div>

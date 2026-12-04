@@ -70,8 +70,8 @@
 			src={latestCoverId !== '' ? coverSrc({ coverFileId: latestCoverId }) : null}
 			alt={m.series_cover_alt({ title: seriesTitle })}
 			label={seriesTitle}
-			imgClass="aspect-2/3 w-full rounded object-cover shadow-md transition-shadow duration-200 group-hover:shadow-xl"
-			fallbackClass="aspect-2/3 w-full rounded shadow-md transition-shadow duration-200 group-hover:shadow-xl"
+			imgClass="aspect-2/3 w-full rounded-base object-cover shadow-md transition-shadow duration-200 group-hover:shadow-xl"
+			fallbackClass="aspect-2/3 w-full rounded-base shadow-md transition-shadow duration-200 group-hover:shadow-xl"
 		/>
 		<div
 			class="pointer-events-none absolute inset-0 flex flex-col justify-end rounded-base bg-linear-to-t from-surface-950/95 via-surface-950/70 to-transparent"
@@ -101,8 +101,8 @@
 
 <div class="w-full card preset-filled-surface-100-900 p-2">
 	<div class="mb-2 flex items-center gap-2">
-		<BookBookmark class="size-4" />
-		<h2 class="text-base font-semibold">{m.stats_missing_title()}</h2>
+		<BookBookmark class="size-5 shrink-0" />
+		<h2 class="text-lg font-semibold">{m.stats_missing_title()}</h2>
 	</div>
 
 	{#await data}
@@ -118,7 +118,7 @@
 	{:then entry}
 		{#if entry.length === 0}
 			<div
-				class="flex h-48 flex-col items-center justify-center gap-2 rounded-lg bg-surface-200-800 p-2 text-center"
+				class="flex h-48 flex-col items-center justify-center gap-2 rounded-base bg-surface-200-800 p-2 text-center"
 			>
 				<BookCheck class="size-8 text-success-500" />
 				<p class="text-sm text-surface-500">{m.stats_missing_empty()}</p>
