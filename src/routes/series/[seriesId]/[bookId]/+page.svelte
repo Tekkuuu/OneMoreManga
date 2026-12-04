@@ -283,7 +283,7 @@
 
 					<div class="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
 						<div>
-							<span class="text-surface-500-500 text-sm">{m.form_book_cu_status_label()}</span>
+							<span class="text-sm text-surface-500">{m.form_book_cu_status_label()}</span>
 							<div class="mt-1">
 								<Menu
 									onSelect={(event) => {
@@ -334,7 +334,7 @@
 						</div>
 
 						<div>
-							<span class="text-surface-500-500 text-sm">{m.form_book_cu_readstatus_label()}</span>
+							<span class="text-sm text-surface-500">{m.form_book_cu_readstatus_label()}</span>
 							<div class="mt-1">
 								<Menu
 									onSelect={(event) => {
@@ -387,19 +387,19 @@
 						</div>
 
 						<div>
-							<span class="text-surface-500-500 text-sm">{m.form_book_cu_isbn_label()}</span>
+							<span class="text-sm text-surface-500">{m.form_book_cu_isbn_label()}</span>
 							<p class="font-medium">{data.bookInfo.isbn || '—'}</p>
 						</div>
 
 						{#if data.seriesInfo.author}
 							<div>
-								<span class="text-surface-500-500 text-sm">{m.book_detail_author_label()}</span>
+								<span class="text-sm text-surface-500">{m.book_detail_author_label()}</span>
 								<p class="font-medium">{data.seriesInfo.author}</p>
 							</div>
 						{/if}
 
 						<div>
-							<span class="text-surface-500-500 text-sm">{m.book_detail_seriesstatus_label()}</span>
+							<span class="text-sm text-surface-500">{m.book_detail_seriesstatus_label()}</span>
 							<p class="font-medium">
 								{getSeriesStatusText(data.seriesInfo.status)}
 							</p>
@@ -410,13 +410,13 @@
 						<h2 class="mb-3 font-semibold">{m.book_detail_purchase_title()}</h2>
 						<div class="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
 							<div>
-								<span class="text-surface-500-500 text-sm">{m.book_detail_paid_price_label()}</span>
+								<span class="text-sm text-surface-500">{m.book_detail_paid_price_label()}</span>
 								<p class="font-medium">
 									{formatPrice(data.bookInfo.paidPrice, data.bookInfo.currencyCode)}
 								</p>
 							</div>
 							<div>
-								<span class="text-surface-500-500 text-sm">
+								<span class="text-sm text-surface-500">
 									{m.book_detail_original_price_label()}
 								</span>
 								<p class="font-medium">
@@ -425,14 +425,14 @@
 							</div>
 							{#if !data.bookOrder}
 								<div>
-									<span class="text-surface-500-500 text-sm">
+									<span class="text-sm text-surface-500">
 										{m.book_detail_purchase_month_label()}
 									</span>
 									<p class="font-medium">{boughtAtMonth ?? '—'}</p>
 								</div>
 							{:else}
 								<div>
-									<span class="text-surface-500-500 text-sm">{m.book_detail_order_label()}</span>
+									<span class="text-sm text-surface-500">{m.book_detail_order_label()}</span>
 									<a
 										href={resolve(`orders/${data.bookOrder.id}`)}
 										class="font-medium hover:underline"
@@ -441,13 +441,13 @@
 										{#if data.bookOrder.orderNumber}
 											({data.bookOrder.orderNumber}){/if}
 									</a>
-									<p class="text-surface-500-500 text-sm">
+									<p class="text-sm text-surface-500">
 										{new Date(data.bookOrder.orderDate).toLocaleDateString()}
 									</p>
 								</div>
 								{#if purchaseDateMismatch}
 									<div>
-										<span class="text-surface-500-500 text-sm">
+										<span class="text-sm text-surface-500">
 											{m.book_detail_purchase_month_label()}
 										</span>
 										<div class="flex items-center gap-2">
@@ -508,7 +508,7 @@
 						{:else}
 							<div class="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-3">
 								<div>
-									<span class="text-surface-500-500 text-sm">
+									<span class="text-sm text-surface-500">
 										{m.book_detail_startedat_label()}
 									</span>
 									<p class="font-medium">
@@ -516,7 +516,7 @@
 									</p>
 								</div>
 								<div>
-									<span class="text-surface-500-500 text-sm">
+									<span class="text-sm text-surface-500">
 										{m.book_detail_completedat_label()}
 									</span>
 									<p class="font-medium">
@@ -524,7 +524,7 @@
 									</p>
 								</div>
 								<div>
-									<span class="text-surface-500-500 text-sm">
+									<span class="text-sm text-surface-500">
 										{m.book_detail_readcount_label()}
 									</span>
 									<p class="font-medium">{data.bookInfo.readCount}</p>

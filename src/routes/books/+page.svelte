@@ -129,7 +129,7 @@
 		<p class="col-start-2 row-start-3 truncate text-sm">
 			{m.series_entry_volume({ volumeNumber: book.volumeNumber })}
 			{#if book.isbn}
-				<span class="text-surface-500-500 hidden text-sm sm:inline">
+				<span class="hidden text-sm text-surface-500 sm:inline">
 					{m.series_detail_isbn({ isbn: book.isbn })}
 				</span>
 			{/if}

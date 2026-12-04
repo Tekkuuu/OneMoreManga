@@ -184,7 +184,7 @@
 			<a
 				href={resolve(`files/${orderEntry.receiptFileId}`)}
 				target="_blank"
-				class="preset-tonal-primary-500 btn btn-sm"
+				class="btn preset-tonal-primary btn-sm"
 			>
 				<Receipt />
 			</a>

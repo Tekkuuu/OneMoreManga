@@ -222,10 +222,7 @@
 							{m.settings_title()}
 						</Menu.Item>
 
-						<Menu.Item
-							value="preferences"
-							class="btn w-full justify-start gap-2 opacity-50 data-disabled:pointer-events-none"
-						>
+						<Menu.Item value="preferences" class="btn w-full justify-start gap-2">
 							<Brush class="size-4" />
 							{m.nav_preferences()}
 						</Menu.Item>

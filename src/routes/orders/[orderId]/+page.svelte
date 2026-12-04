@@ -252,7 +252,7 @@
 				fallbackClass="h-24 w-16 rounded-base"
 			/>
 		</a>
-		<div class="grid-col-1 grid grid-rows-3">
+		<div class="grid min-w-0 grid-cols-1 grid-rows-3">
 			<a href={resolve(`series/${book.seriesId}/${book.id}`)} class="hover:underline">
 				<p class="truncate">{book.series.title}</p>
 			</a>
@@ -461,10 +461,10 @@
 						{/each}
 					</ul>
 				{:else}
-					<p class="text-surface-500-500">{m.order_orderid_books_empty()}</p>
+					<p class="text-surface-500">{m.order_orderid_books_empty()}</p>
 				{/if}
 
-				<hr class="divide-x text-surface-500" />
+				<hr class="hr" />
 
 				<div class="ml-auto">
 					<h3 class="text-xl font-bold">

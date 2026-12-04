@@ -154,7 +154,7 @@
 				</div>
 				<div class="flex gap-2">
 					<input
-						class="input-sm input"
+						class="input"
 						type="url"
 						bind:value={coverImportUrl}
 						placeholder={m.form_file_upload_url_placeholder()}
@@ -162,7 +162,7 @@
 					/>
 					<button
 						type="button"
-						class="btn shrink-0 preset-tonal-secondary btn-sm"
+						class="btn shrink-0 preset-tonal-secondary"
 						onclick={importCoverFromUrl}
 						disabled={coverImportBusy || !coverImportUrl.trim()}
 					>

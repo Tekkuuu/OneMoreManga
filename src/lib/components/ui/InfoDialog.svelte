@@ -48,7 +48,7 @@
 						<X />
 					</Dialog.CloseTrigger>
 				</header>
-				<p class="text-surface-500-500">{message}</p>
+				<p class="text-surface-500">{message}</p>
 				<div class="flex justify-end">
 					<button type="button" class="btn preset-filled-primary-500" onclick={handleConfirm}>
 						{confirmLabel ?? m.common_ok()}

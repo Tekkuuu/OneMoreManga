@@ -369,7 +369,7 @@
 				fallbackClass="aspect-2/3 w-full rounded shadow-md"
 			/>
 			<div
-				class="absolute top-0 left-0 hidden h-full w-full flex-col items-center justify-center gap-2 bg-black/50 opacity-0 group-hover:flex group-hover:opacity-100"
+				class="absolute top-0 left-0 hidden h-full w-full flex-col items-center justify-center gap-2 rounded bg-black/50 px-2 text-center text-white opacity-0 group-hover:flex group-hover:opacity-100"
 			>
 				<span class="text-2xl font-bold">
 					{m.series_entry_volume({ volumeNumber: book.volumeNumber })}

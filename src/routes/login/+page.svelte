@@ -34,7 +34,7 @@
 					<span class="label-text">{m.login_email_label()}</span>
 					<input
 						class="input"
-						class:input-error={!!form?.message}
+						class:ring-error-500={!!form?.message}
 						type="email"
 						name="email"
 						placeholder={m.login_email_placeholder()}
@@ -47,7 +47,7 @@
 					<span class="label-text">{m.login_password_label()}</span>
 					<input
 						class="input"
-						class:input-error={!!form?.message}
+						class:ring-error-500={!!form?.message}
 						type="password"
 						name="password"
 						placeholder={m.login_password_placeholder()}

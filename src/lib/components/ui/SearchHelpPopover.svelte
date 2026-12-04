@@ -223,7 +223,7 @@
 					<p>{description}</p>
 					<div>
 						<p class="mb-1 font-medium">{fieldsTitle}</p>
-						<p class="text-surface-500-500">
+						<p class="text-surface-500">
 							{#each fields as field, index (field)}
 								<code>{field}:</code>
 								{index < fields.length - 1 ? ', ' : ''}
@@ -232,13 +232,13 @@
 					</div>
 					<div>
 						<p class="mb-1 font-medium">{examplesTitle}</p>
-						<ul class="text-surface-500-500 list-inside list-disc space-y-1">
+						<ul class="list-inside list-disc space-y-1 text-surface-500">
 							{#each examples as example (example)}
 								<li><code>{example}</code></li>
 							{/each}
 						</ul>
 					</div>
-					<p class="text-surface-500-500">{operators}</p>
+					<p class="text-surface-500">{operators}</p>
 				</div>
 			</Popover.Content>
 		</Popover.Positioner>

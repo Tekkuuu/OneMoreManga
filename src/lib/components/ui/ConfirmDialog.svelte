@@ -50,7 +50,7 @@
 						<X />
 					</Dialog.CloseTrigger>
 				</header>
-				<p class="text-surface-500-500">{message}</p>
+				<p class="text-surface-500">{message}</p>
 				<div class="flex justify-end gap-2">
 					<Dialog.CloseTrigger class="btn preset-tonal-surface">
 						{cancelLabel ?? m.common_cancel()}

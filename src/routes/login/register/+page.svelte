@@ -43,7 +43,7 @@
 						<span class="label-text">{m.register_username_label()}</span>
 						<input
 							class="input"
-							class:input-error={!!form?.message}
+							class:ring-error-500={!!form?.message}
 							type="text"
 							name="name"
 							placeholder={m.register_username_placeholder()}
@@ -56,7 +56,7 @@
 						<span class="label-text">{m.register_email_label()}</span>
 						<input
 							class="input"
-							class:input-error={!!form?.message}
+							class:ring-error-500={!!form?.message}
 							type="email"
 							name="email"
 							placeholder={m.register_email_placeholder()}
@@ -69,7 +69,7 @@
 						<span class="label-text">{m.register_password_label()}</span>
 						<input
 							class="input"
-							class:input-error={!!form?.message}
+							class:ring-error-500={!!form?.message}
 							type="password"
 							name="password"
 							placeholder={m.register_password_placeholder()}
@@ -81,7 +81,7 @@
 						<span class="label-text">{m.register_confirm_password_label()}</span>
 						<input
 							class="input"
-							class:input-error={!!form?.message}
+							class:ring-error-500={!!form?.message}
 							type="password"
 							name="password_confirm"
 							placeholder={m.register_confirm_password_placeholder()}
