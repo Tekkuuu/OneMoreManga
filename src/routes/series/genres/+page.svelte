@@ -71,7 +71,7 @@
 	<title>{m.genre_admin_title()}</title>
 </svelte:head>
 
-<main class="container flex flex-col p-2">
+<div class="container flex flex-col p-2">
 	<div class="mb-2 flex items-center gap-2">
 		<a
 			href={resolve('series')}
@@ -91,7 +91,7 @@
 			{#if genres.length === 0}
 				<p class="py-8 text-center text-surface-500">{m.genre_admin_empty()}</p>
 			{:else}
-				<ul class="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+				<ul class="grid grid-cols-1 gap-2 lg:grid-cols-2 xl:grid-cols-3">
 					{#each genres as entry (entry.id)}
 						<li class="flex flex-wrap items-center gap-2 rounded-base preset-tonal p-2">
 							{#if editingId === entry.id}
@@ -171,14 +171,14 @@
 		{:else if genresQuery.error}
 			<p class="py-8 text-center text-surface-500">{m.error_description()}</p>
 		{:else}
-			<div class="grid gap-2 md:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
+			<div class="grid grid-cols-1 gap-2 lg:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
 				{#each Array.from({ length: 6 }, (_, index) => index) as slot (slot)}
 					<div class="h-14 animate-pulse rounded-base bg-surface-300-700"></div>
 				{/each}
 			</div>
 		{/if}
 	</div>
-</main>
+</div>
 
 <ConfirmDialog
 	title={deleteTarget && deleteTarget.seriesCount > 0

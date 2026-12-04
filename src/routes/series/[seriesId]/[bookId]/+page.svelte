@@ -195,7 +195,7 @@
 	}
 </script>
 
-<main class="container p-4">
+<div class="container p-4">
 	<div class="flex flex-col items-center gap-4">
 		<div class="flex w-full max-w-4xl items-center justify-between">
 			<a href={resolve(`series/${data.seriesInfo.id}`)} class="btn preset-filled">
@@ -536,7 +536,7 @@
 			</div>
 		</div>
 	</div>
-</main>
+</div>
 
 {#if pendingStatusReset}
 	<BookStatusResetDialog

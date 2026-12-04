@@ -352,10 +352,10 @@
 	<div
 		class={[
 			'group relative rounded-base bg-transparent p-2 transition-all duration-200',
-			'ease-[cubic-bezier(0.6,0,0.3,2)] hover:z-20 hover:scale-125 hover:rotate-5'
+			'ease-[cubic-bezier(0.6,0,0.3,2)] hover:z-50 sm:hover:scale-125 sm:hover:rotate-5'
 		]}
 	>
-		<div class="aura aura-dual aura-light" aria-hidden="true"></div>
+		<div class="aura aura-dual aura-light scale-105" aria-hidden="true"></div>
 		<a
 			href={resolve(`series/${book.seriesId}/${book.id}`)}
 			class="relative z-10 block transition-all duration-150"
@@ -379,7 +379,7 @@
 	</div>
 {/snippet}
 
-<main class="container flex flex-col gap-2">
+<div class="container flex flex-col gap-2">
 	<!-- Actions bar -->
 	<div class="flex w-full flex-col gap-2 md:flex-row md:items-center">
 		<a
@@ -550,14 +550,14 @@
 		class={[
 			viewMode.value === 'grid'
 				? 'grid w-full grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-2'
-				: 'grid w-full grid-cols-1 gap-2 xl:grid-cols-2 2xl:grid-cols-3'
+				: 'grid w-full grid-cols-1 gap-2 lg:grid-cols-2 xl:grid-cols-3'
 		]}
 	>
 		{#each books as book (book.id)}
 			{@render (viewMode.value === 'grid' ? gridItem : listItem)(book)}
 		{/each}
 	</div>
-</main>
+</div>
 
 <UpdateSeriesDialog
 	bind:open={modalState.editSeries}

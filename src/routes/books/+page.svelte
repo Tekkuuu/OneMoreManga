@@ -3,14 +3,17 @@
 	import { getBookStatusText, getReadStatusText } from '#lib/components/book/book-labels.js';
 	import { coverSrc } from '#lib/shared/file-url.js';
 	import { m } from '#lib/paraglide/messages.js';
-	import { getBooks } from '#lib/remote/books.remote.js';
+	import { getBooks, deleteBook } from '#lib/remote/books.remote.js';
 	import { persistedStorage } from '#lib/client/persisted-storage.svelte.js';
+	import { createRemoteActionHandler } from '#lib/client/form-handlers.js';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
 	import SearchHelpPopover from '#lib/components/ui/SearchHelpPopover.svelte';
 	import ViewModeToggle from '#lib/components/ui/ViewModeToggle.svelte';
 	import Pagination from '#lib/components/ui/Pagination.svelte';
-	import { LayoutGrid, List } from '@lucide/svelte';
+	import { Ellipsis, LayoutGrid, List, Pencil, Trash2 } from '@lucide/svelte';
+	import { Menu, Portal } from '@skeletonlabs/skeleton-svelte';
 	import { resolve } from '$app/paths';
-	import { snapshot } from '$app/navigation';
+	import { goto, snapshot } from '$app/navigation';
 	import { SvelteSet } from 'svelte/reactivity';
 
 	type BooksResult = Awaited<ReturnType<typeof getBooks>>;
@@ -76,13 +79,33 @@
 	});
 
 	const total = $derived(booksPage?.total ?? lastTotal);
-	const booksGridClass = $derived([
-		'mx-auto max-w-[calc(100vw-6rem)]',
+	const booksGridClass = $derived(
 		viewMode.value === 'grid'
 			? 'grid w-full grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-2'
 			: 'grid w-full grid-cols-1 gap-2 lg:grid-cols-2 xl:grid-cols-3'
-	]);
+	);
 	const skeletonSlots = $derived(Array.from({ length: perPage }, (_, index) => index));
+
+	let deleteDialogOpen = $state(false);
+	let deletableBookId = $state('');
+
+	const confirmDeleteBook = createRemoteActionHandler({
+		success: m.series_detail_success_deletebook(),
+		error: m.series_detail_error_deletebook(),
+		run: () => deleteBook({ id: deletableBookId }),
+		onSuccess: async () => {
+			await booksQuery.refresh();
+		}
+	});
+
+	function handleBookMenuSelect(book: BookEntry, value: string) {
+		if (value === 'edit') {
+			void goto(resolve(`series/${book.seriesId}/${book.id}/update`));
+		} else if (value === 'delete') {
+			deletableBookId = book.id;
+			deleteDialogOpen = true;
+		}
+	}
 
 	$effect(() => {
 		if (!booksPage) return;
@@ -135,6 +158,35 @@
 			{/if}
 			· {getBookStatusText(book.status)} · {getReadStatusText(book.readStatus)}
 		</p>
+		<div class="col-start-3 row-span-3 self-start justify-self-end">
+			<Menu onSelect={(event) => handleBookMenuSelect(book, event.value)}>
+				<Menu.Trigger class="btn preset-tonal btn-sm" aria-label={m.common_more_actions()}>
+					<Ellipsis class="size-4" />
+				</Menu.Trigger>
+				<Portal>
+					<Menu.Positioner>
+						<Menu.Content
+							class="z-50 flex w-48 flex-col gap-1 card border border-surface-200-800 bg-surface-50-950 p-2 shadow-xl"
+						>
+							<Menu.Item
+								value="edit"
+								class="flex cursor-pointer items-center gap-2 rounded-base p-2 hover:preset-filled-primary-50-950"
+							>
+								<Pencil class="size-4" />
+								<span>{m.common_edit()}</span>
+							</Menu.Item>
+							<Menu.Item
+								value="delete"
+								class="flex cursor-pointer items-center gap-2 rounded-base p-2 hover:preset-filled-primary-50-950"
+							>
+								<Trash2 class="size-4" />
+								<span>{m.common_delete()}</span>
+							</Menu.Item>
+						</Menu.Content>
+					</Menu.Positioner>
+				</Portal>
+			</Menu>
+		</div>
 	</div>
 {/snippet}
 
@@ -157,7 +209,7 @@
 				fallbackClass="aspect-2/3 w-full rounded shadow-md"
 			/>
 			<div
-				class="absolute top-0 left-0 hidden h-full w-full flex-col items-center justify-center gap-1 bg-black/50 px-2 text-center text-white opacity-0 group-hover:flex group-hover:opacity-100"
+				class="absolute top-0 left-0 hidden h-full w-full flex-col items-center justify-center gap-1 rounded bg-black/50 px-2 text-center text-white opacity-0 group-hover:flex group-hover:opacity-100"
 			>
 				<span class="line-clamp-2 text-sm font-bold">{book.seriesTitle}</span>
 				<span class="text-2xl font-bold">
@@ -170,7 +222,9 @@
 
 {#snippet skeletonItem()}
 	{#if viewMode.value === 'grid'}
-		<div class="aspect-2/3 w-full animate-pulse rounded bg-surface-200-800 shadow-md"></div>
+		<div class="p-2">
+			<div class="aspect-2/3 w-full animate-pulse rounded bg-surface-200-800 shadow-md"></div>
+		</div>
 	{:else}
 		<div
 			class="grid grid-cols-[2.25rem_1fr_auto] grid-rows-[repeat(3,1.25rem)] items-center gap-x-2 rounded-base preset-tonal p-2"
@@ -192,7 +246,7 @@
 	{/if}
 {/snippet}
 
-<main class="container flex flex-col gap-2">
+<div class="container flex flex-col gap-2">
 	<div class="flex w-full gap-2">
 		<SearchHelpPopover
 			bind:value={searchQuery}
@@ -268,4 +322,11 @@
 	{#if total > 0 && !booksQuery.error}
 		<Pagination bind:page={viewPage} count={total} bind:perPage class="w-full" />
 	{/if}
-</main>
+</div>
+
+<ConfirmDialog
+	bind:open={deleteDialogOpen}
+	title={m.series_confirmdelete_title()}
+	message={m.series_detail_confirmdelete_book_message_simple()}
+	onConfirm={confirmDeleteBook}
+/>

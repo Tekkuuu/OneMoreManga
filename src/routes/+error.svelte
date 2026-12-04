@@ -6,7 +6,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 </script>
 
-<main class="container min-w-0 p-3 sm:p-4">
+<div class="container min-w-0 p-3 sm:p-4">
 	<section class="mx-auto max-w-2xl space-y-3 card preset-filled-surface-100-900 p-6 text-center">
 		<div class="flex justify-center">
 			<TriangleAlert class="size-10 text-warning-500" />
@@ -34,4 +34,4 @@
 			</a>
 		</div>
 	</section>
-</main>
+</div>

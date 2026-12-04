@@ -61,7 +61,7 @@
 	});
 </script>
 
-<main class="container min-w-0 p-3 sm:p-4">
+<div class="container min-w-0 p-3 sm:p-4">
 	<div class="grid w-full gap-4">
 		<header class="flex flex-wrap items-center justify-between gap-2">
 			<div class="flex min-w-0 items-center gap-2">
@@ -161,4 +161,4 @@
 			{/if}
 		{/if}
 	</div>
-</main>
+</div>

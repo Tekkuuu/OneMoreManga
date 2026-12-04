@@ -8,7 +8,7 @@
 	<title>{m.settings_title()}</title>
 </svelte:head>
 
-<main class="container p-4">
+<div class="container p-4">
 	<div class="mx-auto max-w-2xl space-y-4">
 		<div class="flex items-center gap-2">
 			<Settings class="size-6" />
@@ -26,4 +26,4 @@
 			</a>
 		</section>
 	</div>
-</main>
+</div>

@@ -164,7 +164,7 @@
 	</div>
 {/snippet}
 
-<main class="container flex flex-col gap-4">
+<div class="container flex flex-col gap-4">
 	<header class="flex min-w-0 flex-wrap items-center justify-between gap-2">
 		<div class="flex min-w-0 items-center gap-2">
 			<CalendarDays class="size-5 shrink-0" />
@@ -245,7 +245,7 @@
 			{/each}
 		</div>
 	{/if}
-</main>
+</div>
 
 <PlanDialog bind:open={addOpen} volumes={schedulable} onSaved={async () => reload()} />
 <PlanDialog bind:open={changeOpen} item={changeItem} onSaved={async () => reload()} />

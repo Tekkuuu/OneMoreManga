@@ -140,7 +140,7 @@
 	}
 </script>
 
-<main class="container space-y-2">
+<div class="container space-y-2">
 	<Marquee autoFill pauseOnInteraction>
 		<Marquee.Edge side="start" />
 		<Marquee.Viewport>
@@ -467,4 +467,4 @@
 		}}
 		onConfirm={confirmMarkOwned}
 	/>
-</main>
+</div>

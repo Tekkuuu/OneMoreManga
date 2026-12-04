@@ -168,7 +168,7 @@
 	</AppBar.Toolbar>
 </AppBar>
 
-<main class="mt-2 flex flex-col items-center px-2 pb-20 md:pb-0">
+<main class="mt-2 flex flex-col items-center overflow-x-clip px-2 pb-20 md:pb-2">
 	{@render children?.()}
 </main>
 

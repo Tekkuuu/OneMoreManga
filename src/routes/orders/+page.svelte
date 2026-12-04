@@ -234,7 +234,7 @@
 	</div>
 {/snippet}
 
-<main class="container flex flex-col gap-2">
+<div class="container flex flex-col gap-2">
 	<div class="flex w-full items-center gap-2">
 		<CreateOrderDialog triggerClass="btn preset-filled w-fit">
 			<Plus />
@@ -310,4 +310,4 @@
 		onOpenChange={(e) => !e.open && (pendingDeleteOrderId = null)}
 		onConfirm={confirmDeleteOrder}
 	/>
-</main>
+</div>

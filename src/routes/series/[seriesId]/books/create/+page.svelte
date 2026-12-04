@@ -91,7 +91,7 @@
 	});
 </script>
 
-<main class="container flex flex-col gap-2 p-2">
+<div class="container flex flex-col gap-2 p-2">
 	<div class="space-y-1">
 		<div class="flex items-center gap-2">
 			<a
@@ -331,4 +331,4 @@
 			</div>
 		</div>
 	</form>
-</main>
+</div>

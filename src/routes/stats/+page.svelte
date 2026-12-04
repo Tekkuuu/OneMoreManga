@@ -15,7 +15,7 @@
 	});
 </script>
 
-<main class="container min-w-0 p-3 sm:p-4">
+<div class="container min-w-0 p-3 sm:p-4">
 	<div class="grid w-full gap-4">
 		<header>
 			<h1 class="text-2xl font-bold">{m.stats_title()}</h1>
@@ -47,4 +47,4 @@
 			</Tabs.Content>
 		</Tabs>
 	</div>
-</main>
+</div>

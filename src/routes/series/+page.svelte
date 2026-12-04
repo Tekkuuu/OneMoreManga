@@ -96,12 +96,11 @@
 	});
 
 	const total = $derived(seriesPage?.total ?? lastTotal);
-	const seriesGridClass = $derived([
-		'mx-auto max-w-[calc(100vw-6rem)]',
+	const seriesGridClass = $derived(
 		viewMode.value === 'grid'
 			? 'grid w-full grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-2'
 			: 'grid w-full grid-cols-1 gap-2 lg:grid-cols-2 xl:grid-cols-3'
-	]);
+	);
 	const skeletonSlots = $derived(Array.from({ length: perPage }, (_, index) => index));
 
 	// Ensure that after deleting last item from a page we move the prev page
@@ -254,7 +253,7 @@
 {#snippet gridItem(series: SeriesEntry)}
 	<div
 		class={[
-			'group relative rounded-base bg-transparent transition-all duration-200',
+			'group relative rounded-base bg-transparent p-2 transition-all duration-200',
 			'ease-[cubic-bezier(0.6,0,0.3,2)] hover:z-50 sm:hover:scale-125 sm:hover:rotate-5'
 		]}
 	>
@@ -288,7 +287,9 @@
 
 {#snippet skeletonItem()}
 	{#if viewMode.value === 'grid'}
-		<div class="aspect-2/3 w-full animate-pulse rounded bg-surface-200-800 shadow-md"></div>
+		<div class="p-2">
+			<div class="aspect-2/3 w-full animate-pulse rounded bg-surface-200-800 shadow-md"></div>
+		</div>
 	{:else}
 		<div
 			class="grid grid-cols-[2.25rem_1fr_auto] grid-rows-[repeat(3,1.25rem)] items-center gap-x-2 rounded-base preset-tonal p-2"
@@ -310,7 +311,7 @@
 	{/if}
 {/snippet}
 
-<main class="container flex flex-col gap-2">
+<div class="container flex flex-col gap-2">
 	<div class="flex min-w-0 flex-1 flex-col items-center justify-end gap-2 md:flex-row">
 		<CreateSeriesDialog triggerClass="btn preset-filled flex flex-1 items-center w-full md:w-fit">
 			<Plus class="size-4" />
@@ -388,7 +389,7 @@
 	{#if total > 0 && !seriesQuery.error}
 		<Pagination bind:page={viewPage} count={total} bind:perPage />
 	{/if}
-</main>
+</div>
 
 <UpdateSeriesDialog bind:open={editDialogOpen} series={editableSeries} genres={editableGenres} />
 <ConfirmDialog

@@ -297,7 +297,7 @@
 	</li>
 {/snippet}
 
-<main class="container p-2">
+<div class="container p-2">
 	<div class="flex flex-col gap-2">
 		<a href={resolve('orders')} class="btn self-start preset-tonal">
 			<ArrowLeft class="size-4" />
@@ -709,4 +709,4 @@
 			/>
 		{/if}
 	</div>
-</main>
+</div>

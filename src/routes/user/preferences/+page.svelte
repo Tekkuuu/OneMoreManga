@@ -9,7 +9,7 @@
 	<title>{m.preferences_title()}</title>
 </svelte:head>
 
-<main class="container p-4">
+<div class="container p-4">
 	<div class="mx-auto max-w-2xl space-y-4">
 		<div class="flex items-center gap-2">
 			<Brush class="size-6" />
@@ -32,4 +32,4 @@
 			<ThemeSelector />
 		</section>
 	</div>
-</main>
+</div>
