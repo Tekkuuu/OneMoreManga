@@ -332,7 +332,7 @@
 		>
 			<Tags class="size-4" />
 		</a>
-		<div class="flex w-full gap-2 md:w-fit">
+		<div class="flex w-full items-center gap-2 md:w-fit">
 			<div class="w-full md:max-w-sm">
 				<SearchHelpPopover
 					bind:value={searchQuery}

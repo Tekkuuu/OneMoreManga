@@ -149,7 +149,7 @@
 					bind:this={inputEl}
 					bind:value
 					{placeholder}
-					class="input w-full preset-tonal"
+					class="input h-[calc(var(--text-base)*2-var(--spacing)*0.5)] w-full preset-tonal py-0"
 					onfocus={() => (focused = true)}
 					onblur={() => (focused = false)}
 				/>

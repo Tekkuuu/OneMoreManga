@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 @import 'tailwindcss';
 @import '@skeletonlabs/skeleton';
 @import '@skeletonlabs/skeleton-svelte';
@@ -11,9 +11,9 @@
 @custom-variant dark (&:where([data-mode=dark], [data-mode=dark] *));
 
 [data-theme='cerberus'] {
-	--typo-heading--font-family: 'M PLUS 2', sans-serif;
-	--typo-base--font-family: 'M PLUS 2', sans-serif;
-	--typo-anchor--font-family: 'M PLUS 2', sans-serif;
+	--typo-heading--font-family: 'Plus Jakarta Sans', 'M PLUS 2', sans-serif;
+	--typo-base--font-family: 'Plus Jakarta Sans', 'M PLUS 2', sans-serif;
+	--typo-anchor--font-family: 'Plus Jakarta Sans', 'M PLUS 2', sans-serif;
 	--typo-base--font-stretch: inherit;
 	--typo-base--font-kerning: inherit;
 	--typo-base--text-shadow: inherit;
@@ -62,9 +62,9 @@
 }
 
 [data-theme='omm'] {
-	--typo-heading--font-family: 'M PLUS 2', sans-serif;
-	--typo-base--font-family: 'M PLUS 2', sans-serif;
-	--typo-anchor--font-family: 'M PLUS 2', sans-serif;
+	--typo-heading--font-family: 'Plus Jakarta Sans', 'M PLUS 2', sans-serif;
+	--typo-base--font-family: 'Plus Jakarta Sans', 'M PLUS 2', sans-serif;
+	--typo-anchor--font-family: 'Plus Jakarta Sans', 'M PLUS 2', sans-serif;
 	--typo-base--font-stretch: inherit;
 	--typo-base--font-kerning: inherit;
 	--typo-base--text-shadow: inherit;
@@ -293,11 +293,6 @@
 		@apply ring-0;
 		@apply rounded-none;
 		@apply bg-transparent;
-	}
-
-	.select {
-		/* HACK: Fixes selects being too short for M PLUS 2 font */
-		line-height: normal !important;
 	}
 }
 
