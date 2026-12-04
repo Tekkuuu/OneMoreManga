@@ -93,10 +93,22 @@
 	]);
 
 	function createRow(previous?: BatchRow): BatchRow {
-		const previousVolume = previous?.volumeNumber;
+		if (!previous && data.nextVolume) {
+			return {
+				volumeNumber: data.nextVolume.volumeNumber ?? 1,
+				isbn: data.nextVolume.isbn ?? undefined,
+				status: data.nextVolume.status,
+				readStatus: data.nextVolume.readStatus,
+				coverFileId: '',
+				paidPrice: data.nextVolume.paidPrice ?? '',
+				originalPrice: data.nextVolume.originalPrice ?? '',
+				currencyCode: data.nextVolume.currencyCode ?? '',
+				boughtAt: ''
+			};
+		}
+
 		return {
-			volumeNumber:
-				typeof previousVolume === 'number' ? previousVolume + 1 : (data.nextVolume ?? 1),
+			volumeNumber: previous?.volumeNumber ? previous.volumeNumber + 1 : 1,
 			isbn: '',
 			status: previous?.status ?? statuses[0],
 			readStatus: previous?.readStatus ?? readStatuses[0],

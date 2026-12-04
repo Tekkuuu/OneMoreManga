@@ -12,6 +12,7 @@
 	import MonthInput from '#lib/components/form/MonthInput.svelte';
 	import CurrencyCodeInput from '#lib/components/form/CurrencyCodeInput.svelte';
 	import FileAttachment from '#lib/components/form/FileAttachment.svelte';
+	import { onMount } from 'svelte';
 
 	let { data } = $props();
 
@@ -110,6 +111,22 @@
 		},
 		onSuccess: () => {
 			void goto(resolve(`series/${data.seriesInfo.id}`));
+		}
+	});
+
+	onMount(() => {
+		if (data.nextVolume) {
+			createBook.fields.volumeNumber.set(data.nextVolume.volumeNumber);
+			createBook.fields.isbn.set(data.nextVolume.isbn ?? undefined);
+			createBook.fields.paidPrice.set(data.nextVolume.paidPrice ?? undefined);
+			createBook.fields.originalPrice.set(data.nextVolume.originalPrice ?? undefined);
+			createBook.fields.currencyCode.set(data.nextVolume.currencyCode ?? undefined);
+		} else {
+			createBook.fields.volumeNumber.set(1);
+			createBook.fields.isbn.set(undefined);
+			createBook.fields.paidPrice.set(undefined);
+			createBook.fields.originalPrice.set(undefined);
+			createBook.fields.currencyCode.set(undefined);
 		}
 	});
 </script>

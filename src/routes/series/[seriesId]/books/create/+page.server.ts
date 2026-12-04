@@ -1,6 +1,6 @@
 import { db } from '#lib/server/db/index.js';
-import { series } from '#lib/server/db/schema.js';
-import { eq, and } from 'drizzle-orm';
+import { book, series } from '#lib/server/db/schema.js';
+import { eq, and, desc } from 'drizzle-orm';
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { logger } from '#lib/server/logger.js';
@@ -26,5 +26,22 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 		error(404, 'Series not found');
 	}
 
-	return { seriesInfo };
+	const [latest] = await db
+		.select({
+			volumeNumber: book.volumeNumber,
+			isbn: book.isbn,
+			paidPrice: book.paidPrice,
+			originalPrice: book.originalPrice,
+			currencyCode: book.currencyCode
+		})
+		.from(book)
+		.where(and(eq(book.userId, locals.user.id), eq(book.seriesId, seriesInfo.id)))
+		.orderBy(desc(book.volumeNumber))
+		.limit(1);
+
+	if (latest) {
+		latest.volumeNumber += 1;
+	}
+
+	return { seriesInfo, nextVolume: latest ?? null };
 };
