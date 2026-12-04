@@ -42,7 +42,7 @@
 			class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4"
 		>
 			<Dialog.Content
-				class="max-h-[calc(100dvh-2rem)] w-full max-w-md space-y-4 overflow-y-auto card bg-surface-100-900 p-4 shadow-xl"
+				class="max-h-[calc(100dvh-2rem)] w-full max-w-md space-y-2 overflow-y-auto card bg-surface-100-900 p-4 shadow-xl"
 			>
 				<header class="flex items-center justify-between">
 					<Dialog.Title class="text-lg font-bold">{title}</Dialog.Title>

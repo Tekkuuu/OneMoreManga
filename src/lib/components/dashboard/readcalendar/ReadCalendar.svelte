@@ -110,7 +110,7 @@
 </script>
 
 {#if calendarData.error}
-	<section class="card preset-filled-surface-100-900 p-3">
+	<section class="card preset-filled-surface-100-900 p-2">
 		<p class="text-sm text-surface-500">{m.dashboard_error_occurred()}</p>
 	</section>
 {:else if calendarData.current}

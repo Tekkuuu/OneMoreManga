@@ -42,7 +42,7 @@
 </script>
 
 {#await data}
-	<section class="space-y-3 card preset-filled-surface-100-900 p-3" aria-busy="true">
+	<section class="space-y-2 card preset-filled-surface-100-900 p-2" aria-busy="true">
 		<div class="flex items-center gap-2">
 			<Wallet class="size-4" />
 			<div class="skeleton h-5 w-40"></div>
@@ -58,7 +58,7 @@
 	</section>
 {:then spend}
 	{#if spend.currencies.length === 0}
-		<section class="card preset-filled-surface-100-900 p-3">
+		<section class="card preset-filled-surface-100-900 p-2">
 			<div class="mb-1 flex items-center gap-2">
 				<Wallet class="size-4" />
 				<h2 class="text-base font-semibold">{m.stats_finance_title()}</h2>
@@ -82,7 +82,7 @@
 			</article>
 		{/snippet}
 
-		<section class="card preset-filled-surface-100-900 p-3">
+		<section class="card preset-filled-surface-100-900 p-2">
 			<div class="mb-2 flex flex-wrap items-center justify-between gap-2">
 				<div class="flex items-center gap-2">
 					<Wallet class="size-4 shrink-0" />
@@ -143,7 +143,7 @@
 			</div>
 
 			{#if currency.fees.length > 0 || currency.discounts.length > 0}
-				<div class="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
+				<div class="mt-2 grid grid-cols-1 gap-2 md:grid-cols-2">
 					<Accordion collapsible class="contents">
 						{#if currency.fees.length > 0}
 							<section>
@@ -182,7 +182,7 @@
 		</section>
 	{/if}
 {:catch}
-	<section class="card preset-filled-surface-100-900 p-3">
+	<section class="card preset-filled-surface-100-900 p-2">
 		<div class="mb-1 flex items-center gap-2">
 			<Wallet class="size-4" />
 			<h2 class="text-base font-semibold">{m.stats_finance_title()}</h2>

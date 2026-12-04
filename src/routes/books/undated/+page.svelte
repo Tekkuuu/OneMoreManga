@@ -61,8 +61,8 @@
 	});
 </script>
 
-<div class="container min-w-0 p-3 sm:p-4">
-	<div class="grid w-full gap-4">
+<div class="container min-w-0">
+	<div class="grid w-full gap-2">
 		<header class="flex flex-wrap items-center justify-between gap-2">
 			<div class="flex min-w-0 items-center gap-2">
 				<CalendarX class="size-5 shrink-0" />
@@ -78,7 +78,7 @@
 		<p class="text-sm text-surface-500">{m.books_undated_description()}</p>
 
 		{#if data.books.length === 0}
-			<section class="card preset-filled-surface-100-900 p-3">
+			<section class="card preset-filled-surface-100-900 p-2">
 				<p class="text-sm text-surface-500">{m.books_undated_empty()}</p>
 			</section>
 		{:else}
@@ -125,7 +125,7 @@
 				</div>
 			</div>
 
-			<div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-surface-500">
+			<div class="flex flex-wrap gap-x-2 gap-y-1 text-sm text-surface-500">
 				{#each totals as summary (summary.currency)}
 					<span class="tabular-nums">
 						{summary.count} · {formatPaid(summary.currency, String(summary.total))}
@@ -134,11 +134,11 @@
 			</div>
 
 			{#if visibleBooks.length === 0}
-				<section class="card preset-filled-surface-100-900 p-3">
+				<section class="card preset-filled-surface-100-900 p-2">
 					<p class="text-sm text-surface-500">{m.books_undated_no_results()}</p>
 				</section>
 			{:else}
-				<section class="card preset-filled-surface-100-900 p-3">
+				<section class="card preset-filled-surface-100-900 p-2">
 					<div class="overflow-x-auto">
 						<table class="table text-sm tabular-nums [&_td]:px-2 [&_td]:py-1">
 							<thead>

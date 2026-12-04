@@ -82,7 +82,7 @@
 
 	{#snippet content()}
 		<form
-			class="space-y-3"
+			class="space-y-2"
 			onsubmit={(event) => {
 				event.preventDefault();
 				if (item) void save(item.bookId);

@@ -274,7 +274,7 @@
 	</div>
 
 	{#if ordersPage}
-		<div class="flex w-full flex-col gap-1">
+		<div class="flex w-full flex-col gap-2">
 			{#each orders as orderEntry (orderEntry.id)}
 				{@render listItem(orderEntry)}
 			{/each}
@@ -286,7 +286,7 @@
 	{:else if ordersQuery.error}
 		<p class="py-8 text-center text-surface-500">{m.error_description()}</p>
 	{:else}
-		<div class="flex w-full flex-col gap-1" aria-hidden="true">
+		<div class="flex w-full flex-col gap-2" aria-hidden="true">
 			{#each skeletonSlots as slot (slot)}
 				{@render skeletonItem()}
 			{/each}

@@ -218,7 +218,7 @@
 				>
 					<Popover.ArrowTip />
 				</Popover.Arrow>
-				<div class="max-w-sm space-y-3 text-sm">
+				<div class="max-w-sm space-y-2 text-sm">
 					<h2 class="font-semibold">{title}</h2>
 					<p>{description}</p>
 					<div>

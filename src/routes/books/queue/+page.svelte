@@ -100,7 +100,7 @@
 
 {#snippet planItem(book: PlannedReadingItem)}
 	<div
-		class="flex flex-wrap items-center gap-x-3 gap-y-2 card rounded-base preset-filled-surface-100-900 p-3"
+		class="flex flex-wrap items-center gap-2 card rounded-base preset-filled-surface-100-900 p-2"
 	>
 		<a href={resolve(`series/${book.seriesId}/${book.bookId}`)} class="shrink-0">
 			<BookCover
@@ -154,7 +154,7 @@
 {/snippet}
 
 {#snippet skeletonItem()}
-	<div class="flex items-center gap-3 card rounded-base preset-filled-surface-100-900 p-3">
+	<div class="flex items-center gap-2 card rounded-base preset-filled-surface-100-900 p-2">
 		<div class="h-10 w-7 shrink-0 animate-pulse rounded-sm bg-surface-300-700"></div>
 		<div class="flex-1 space-y-2">
 			<div class="h-3.5 w-2/3 animate-pulse rounded bg-surface-300-700"></div>
@@ -164,7 +164,7 @@
 	</div>
 {/snippet}
 
-<div class="container flex flex-col gap-4">
+<div class="container flex flex-col gap-2">
 	<header class="flex min-w-0 flex-wrap items-center justify-between gap-2">
 		<div class="flex min-w-0 items-center gap-2">
 			<CalendarDays class="size-5 shrink-0" />

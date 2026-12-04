@@ -30,7 +30,7 @@
 	}
 </script>
 
-<div class={twMerge('flex flex-col items-center justify-between gap-3 sm:flex-row', className)}>
+<div class={twMerge('flex flex-col items-center justify-between gap-2 sm:flex-row', className)}>
 	<div class="flex items-center gap-2">
 		<span class="text-sm opacity-70">{m.pagination_per_page()}</span>
 		<Select.Root type="single" value={perPageValue} onValueChange={handlePerPageChange}>

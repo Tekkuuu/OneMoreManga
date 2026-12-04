@@ -31,7 +31,7 @@
 
 <svelte:window bind:innerWidth={viewportWidth} />
 
-<div class="w-full card preset-filled-surface-100-900 p-3">
+<div class="w-full card preset-filled-surface-100-900 p-2">
 	<div class="mb-2 flex justify-between">
 		<h2 class="text-lg font-bold">{m.stats_genre_top()}</h2>
 		<button

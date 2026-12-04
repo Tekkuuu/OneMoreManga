@@ -178,7 +178,7 @@
 {/snippet}
 
 {#await data}
-	<section class="space-y-3 card preset-filled-surface-100-900 p-3" aria-busy="true">
+	<section class="space-y-2 card preset-filled-surface-100-900 p-2" aria-busy="true">
 		<div class="flex items-center gap-2">
 			<ChartColumnBig class="size-4" />
 			<div class="skeleton h-5 w-48"></div>
@@ -187,7 +187,7 @@
 	</section>
 {:then spend}
 	{#if spend.currencies.length === 0}
-		<section class="card preset-filled-surface-100-900 p-3">
+		<section class="card preset-filled-surface-100-900 p-2">
 			<div class="mb-1 flex items-center gap-2">
 				<ChartColumnBig class="size-4" />
 				<h2 class="text-base font-semibold">{m.stats_monthly_title()}</h2>
@@ -201,7 +201,7 @@
 		{@const buckets = currency.buckets}
 		{@const unknown = currency.unknown}
 
-		<section class="card preset-filled-surface-100-900 p-3">
+		<section class="card preset-filled-surface-100-900 p-2">
 			<div class="mb-2 flex flex-wrap items-center justify-between gap-2">
 				<div class="flex min-w-0 items-center gap-2">
 					<ChartColumnBig class="size-4 shrink-0" />
@@ -380,7 +380,7 @@
 						</div>
 					</div>
 
-					<div class="mt-3">
+					<div class="mt-2">
 						<h3
 							class="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wide text-surface-500 uppercase"
 						>
@@ -422,7 +422,7 @@
 						{/if}
 					</div>
 				{:else}
-					<p class="mt-3 text-sm text-surface-500">{m.stats_monthly_no_range_data()}</p>
+					<p class="mt-2 text-sm text-surface-500">{m.stats_monthly_no_range_data()}</p>
 				{/if}
 			{:else}
 				<div class="flex h-60 items-center justify-center rounded-lg bg-surface-200-800">
@@ -431,16 +431,14 @@
 			{/if}
 
 			{#if unknown.bookCount > 0}
-				<div class="mt-3">
+				<div class="mt-2">
 					<h3
 						class="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wide text-surface-500 uppercase"
 					>
 						<CalendarX class="size-4" />
 						{m.stats_monthly_unknown_title()}
 					</h3>
-					<div
-						class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-surface-200-800 p-2"
-					>
+					<div class="flex flex-wrap items-center gap-2 rounded-lg bg-surface-200-800 p-2">
 						<p class="text-lg leading-tight font-bold wrap-break-word tabular-nums">
 							{formatter.format(unknown.bookCost)}
 						</p>
@@ -459,7 +457,7 @@
 		</section>
 	{/if}
 {:catch}
-	<section class="card preset-filled-surface-100-900 p-3">
+	<section class="card preset-filled-surface-100-900 p-2">
 		<div class="mb-1 flex items-center gap-2">
 			<ChartColumnBig class="size-4" />
 			<h2 class="text-base font-semibold">{m.stats_monthly_title()}</h2>

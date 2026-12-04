@@ -506,7 +506,7 @@
 								<Popover.Content
 									class="z-50 w-72 max-w-[calc(100vw-2rem)] card bg-surface-200-800 p-4 shadow-xl"
 								>
-									<div class="flex items-start justify-between gap-4">
+									<div class="flex items-start justify-between gap-2">
 										<div class="flex items-center gap-2">
 											<Popover.Title class="text-base font-semibold">
 												{m.series_detail_missing_volumes_title()}
@@ -519,10 +519,10 @@
 											<X class="size-4" />
 										</Popover.CloseTrigger>
 									</div>
-									<Popover.Description class="mt-3 text-sm text-surface-600-400">
+									<Popover.Description class="mt-2 text-sm text-surface-600-400">
 										{m.series_detail_missing_volumes_description()}
 									</Popover.Description>
-									<div class="mt-3 flex max-h-48 flex-wrap gap-1.5 overflow-y-auto">
+									<div class="mt-2 flex max-h-48 flex-wrap gap-1 overflow-y-auto">
 										{#each res.missingVolumes as volumeNumber (volumeNumber)}
 											<span class="badge preset-filled-error-500 tabular-nums">
 												{volumeNumber}

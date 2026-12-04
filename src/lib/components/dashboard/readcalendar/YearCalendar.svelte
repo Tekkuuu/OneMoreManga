@@ -95,7 +95,7 @@
 </script>
 
 <div
-	class="mx-auto grid w-full max-w-272 justify-center gap-4"
+	class="mx-auto grid w-full max-w-272 justify-center gap-2"
 	style="--heat-cell: 2.125rem; grid-template-columns: repeat(auto-fit, calc(7 * var(--heat-cell) + 6 * 1px + 1rem))"
 >
 	{#each months as month (month.month)}
@@ -142,7 +142,7 @@
 </div>
 
 <div
-	class="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-surface-700-300"
+	class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-surface-700-300"
 >
 	<span>
 		{m.dashboard_calendar_year_summary({ completed: totalCompleted })}

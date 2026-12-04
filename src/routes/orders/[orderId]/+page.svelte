@@ -297,7 +297,7 @@
 	</li>
 {/snippet}
 
-<div class="container p-2">
+<div class="container">
 	<div class="flex flex-col gap-2">
 		<a href={resolve('orders')} class="btn self-start preset-tonal">
 			<ArrowLeft class="size-4" />
@@ -305,7 +305,7 @@
 		</a>
 
 		{#if order}
-			<section class="space-y-2 card bg-surface-100-900 p-4">
+			<section class="space-y-2 card bg-surface-100-900 p-2">
 				<div class="flex flex-wrap items-start justify-between gap-2">
 					<div class="space-y-1">
 						<h1 class="text-2xl font-bold">
@@ -381,7 +381,7 @@
 				{/if}
 			</section>
 
-			<section class="flex flex-col gap-2 card bg-surface-100-900 p-4">
+			<section class="flex flex-col gap-2 card bg-surface-100-900 p-2">
 				<div class="flex items-center justify-between gap-2">
 					<div class="flex items-center gap-2">
 						<ShoppingBag />
@@ -480,7 +480,7 @@
 				</div>
 			</section>
 
-			<section class="card bg-surface-100-900 p-4">
+			<section class="card bg-surface-100-900 p-2">
 				<div class="mb-2 flex items-center justify-between gap-2">
 					<div class="flex items-center gap-2">
 						<Tags class="size-5" />
@@ -636,12 +636,12 @@
 						{/each}
 					</ul>
 				{:else}
-					<p class="p-2 text-surface-500">{m.order_orderid_discounts_empty()}</p>
+					<p class="text-surface-500">{m.order_orderid_discounts_empty()}</p>
 				{/if}
 			</section>
 
-			<section class="card bg-surface-100-900 p-4">
-				<h2 class="mb-3 text-xl font-bold">{m.order_detail_summary_title()}</h2>
+			<section class="card bg-surface-100-900 p-2">
+				<h2 class="mb-2 text-xl font-bold">{m.order_detail_summary_title()}</h2>
 
 				<div class="ml-auto w-full max-w-xs space-y-1.5 text-sm tabular-nums">
 					<div class="flex items-center justify-between text-surface-600-400">

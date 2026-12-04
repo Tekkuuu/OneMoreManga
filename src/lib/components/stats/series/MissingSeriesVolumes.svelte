@@ -99,7 +99,7 @@
 	</a>
 {/snippet}
 
-<div class="w-full card preset-filled-surface-100-900 p-3">
+<div class="w-full card preset-filled-surface-100-900 p-2">
 	<div class="mb-2 flex items-center gap-2">
 		<BookBookmark class="size-4" />
 		<h2 class="text-base font-semibold">{m.stats_missing_title()}</h2>
@@ -107,7 +107,7 @@
 
 	{#await data}
 		<div
-			class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"
+			class="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"
 			aria-busy="true"
 			aria-label={m.stats_missing_loading()}
 		>
@@ -118,7 +118,7 @@
 	{:then entry}
 		{#if entry.length === 0}
 			<div
-				class="flex h-48 flex-col items-center justify-center gap-2 rounded-lg bg-surface-200-800 p-4 text-center"
+				class="flex h-48 flex-col items-center justify-center gap-2 rounded-lg bg-surface-200-800 p-2 text-center"
 			>
 				<BookCheck class="size-8 text-success-500" />
 				<p class="text-sm text-surface-500">{m.stats_missing_empty()}</p>
@@ -128,7 +128,7 @@
 				(a, b) => b.missing.length - a.missing.length || a.seriesTitle.localeCompare(b.seriesTitle)
 			)}
 
-			<div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+			<div class="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
 				{#each sorted as series (series.seriesId)}
 					{@render seriesCard(
 						series.seriesId,

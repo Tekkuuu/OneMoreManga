@@ -71,8 +71,8 @@
 	<title>{m.genre_admin_title()}</title>
 </svelte:head>
 
-<div class="container flex flex-col p-2">
-	<div class="mb-2 flex items-center gap-2">
+<div class="container flex flex-col gap-2">
+	<div class="flex items-center gap-2">
 		<a
 			href={resolve('series')}
 			class="btn preset-tonal"

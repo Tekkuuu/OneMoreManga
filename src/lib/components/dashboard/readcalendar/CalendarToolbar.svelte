@@ -53,7 +53,7 @@
 	</div>
 </header>
 
-<div class="mt-3 grid grid-cols-[auto_1fr_auto] items-center gap-2">
+<div class="grid grid-cols-[auto_1fr_auto] items-center gap-2">
 	<button
 		type="button"
 		class="btn preset-tonal p-2"
