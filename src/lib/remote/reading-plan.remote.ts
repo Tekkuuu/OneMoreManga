@@ -4,6 +4,7 @@ import { and, asc, eq, isNotNull, ne } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.js';
 import { book, readingPlanItem, series } from '#lib/server/db/schema.js';
 import { logger } from '#lib/server/logger.js';
+import _ from 'lodash';
 import {
 	ScheduleReadingSchema,
 	UnscheduleReadingSchema
@@ -46,6 +47,14 @@ export type PlannedReadingItem = {
 	volumeNumber: number;
 	plannedDate: string;
 };
+
+export type RandomReadSuggestion = {
+	bookId: string;
+	seriesId: string;
+	seriesTitle: string;
+	author: string | null;
+	volumeNumber: number;
+} | null;
 
 export const getReadingCalendar = query(async (): Promise<ReadingCalendarData> => {
 	const { locals } = getRequestEvent();
@@ -225,4 +234,60 @@ export const getSchedulableVolumes = query(async (): Promise<CalendarRemainingVo
 			)
 		)
 		.orderBy(asc(series.title), asc(book.volumeNumber));
+});
+
+export const getRandomBookToRead = command(async (): Promise<RandomReadSuggestion> => {
+	const { locals } = getRequestEvent();
+
+	if (!locals.user) {
+		logger.warn('Unauthorized random book to read fetch');
+		error(401, 'Unauthorized');
+	}
+
+	const readableSeries = await db
+		.selectDistinct({
+			seriesId: series.id
+		})
+		.from(book)
+		.innerJoin(series, eq(series.id, book.seriesId))
+		.where(
+			and(
+				eq(book.userId, locals.user.id),
+				eq(book.status, 'Owned'),
+				eq(book.readStatus, 'Not Read')
+			)
+		);
+
+	if (readableSeries.length === 0) {
+		return null;
+	}
+
+	let seriesToReadId = _.sample(readableSeries)?.seriesId;
+
+	if (!seriesToReadId) {
+		seriesToReadId = readableSeries.at(0)?.seriesId;
+	}
+
+	const [bookToRead] = await db
+		.select({
+			bookId: book.id,
+			seriesId: series.id,
+			seriesTitle: series.title,
+			author: series.author,
+			volumeNumber: book.volumeNumber
+		})
+		.from(book)
+		.innerJoin(series, eq(series.id, book.seriesId))
+		.where(
+			and(
+				eq(book.userId, locals.user.id),
+				eq(book.status, 'Owned'),
+				eq(book.readStatus, 'Not Read'),
+				eq(book.seriesId, seriesToReadId!)
+			)
+		)
+		.orderBy(asc(book.volumeNumber))
+		.limit(1);
+
+	return bookToRead ?? null;
 });

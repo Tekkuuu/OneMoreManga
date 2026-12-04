@@ -4,6 +4,7 @@
 	import { refreshAll } from '$app/navigation';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 	import BookCover from '#lib/components/book/BookCover.svelte';
+	import RandomBookPicker from '#lib/components/book/RandomBookPicker.svelte';
 	import ViewModeToggle from '#lib/components/ui/ViewModeToggle.svelte';
 	import { createRemoteActionHandler } from '#lib/client/form-handlers.js';
 	import { persistedStorage } from '#lib/client/persisted-storage.svelte.js';
@@ -176,6 +177,7 @@
 		</div>
 
 		<div class="flex flex-wrap items-center gap-2">
+			<RandomBookPicker />
 			<button
 				type="button"
 				class="btn flex items-center preset-filled"

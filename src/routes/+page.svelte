@@ -2,6 +2,7 @@
 	import { refreshAll } from '$app/navigation';
 	import BookCard from '#lib/components/dashboard/BookCard.svelte';
 	import { getReading, markOwned, updateBookReadStatus } from '#lib/remote/books.remote.js';
+	import RandomBookPicker from '#lib/components/book/RandomBookPicker.svelte';
 	import InfoDialog from '#lib/components/ui/InfoDialog.svelte';
 	import { coverSrc } from '#lib/shared/file-url.js';
 	import { m } from '#lib/paraglide/messages.js';
@@ -168,6 +169,7 @@
 		<div class="flex items-center gap-2">
 			<BookCheck class="size-5" />
 			<h2 class="text-xl font-semibold">{m.dashboard_widget_readprogress()}</h2>
+			<RandomBookPicker buttonClass="ml-auto btn preset-filled-primary-500" />
 		</div>
 		<Progress value={percentage}>
 			<div class="flex items-baseline justify-between gap-2">
