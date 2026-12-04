@@ -65,7 +65,7 @@
 </script>
 
 <Combobox
-	class={rootClass}
+	class={['gap-1', rootClass]}
 	placeholder={m.common_search_placeholder()}
 	{collection}
 	value={selected ? [selected] : []}
@@ -81,7 +81,7 @@
 	<Combobox.Label>{m.form_order_cu_currency_label()}</Combobox.Label>
 	<div class="field-group grid grid-cols-[1fr_auto]">
 		<Combobox.Control>
-			<Combobox.Input class={[inputClass, selected && 'rounded-r-none']} />
+			<Combobox.Input class={['input', inputClass, selected && 'rounded-r-none']} />
 			<Combobox.Trigger class={triggerClass} />
 		</Combobox.Control>
 		<Combobox.ClearTrigger

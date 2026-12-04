@@ -286,6 +286,13 @@
 	--color-surface-contrast-950: var(--color-surface-contrast-light);
 }
 
+@layer utilities {
+	.input:not(.table-input):not([type='color']):not([type='range']):not([type='file']) {
+		height: calc(var(--field-size, var(--text-base)) * 2 - --spacing(0.5));
+		padding-block: 0;
+	}
+}
+
 @layer components {
 	.table-input {
 		@apply input;
