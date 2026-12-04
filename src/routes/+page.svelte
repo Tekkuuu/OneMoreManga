@@ -140,7 +140,7 @@
 	}
 </script>
 
-<main class="container space-y-2 p-2">
+<main class="container space-y-2">
 	<Marquee autoFill pauseOnInteraction>
 		<Marquee.Edge side="start" />
 		<Marquee.Viewport>
