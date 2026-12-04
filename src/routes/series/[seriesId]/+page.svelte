@@ -338,13 +338,8 @@
 				fallbackClass="h-12 w-9 rounded"
 			/>
 		</a>
-		<div class="min-w-0 flex-1">
-			<span class="font-medium whitespace-nowrap">
-				{m.series_entry_volume({ volumeNumber: book.volumeNumber })}
-			</span>
-			{#if book.isbn}<span class="text-surface-500-500 hidden text-sm sm:inline">
-					{m.series_detail_isbn({ isbn: book.isbn })}
-				</span>{/if}
+		<div class="min-w-0 flex-1 font-medium whitespace-nowrap">
+			{m.series_entry_volume({ volumeNumber: book.volumeNumber })}
 		</div>
 		<div class="flex shrink-0 items-center gap-2">
 			{@render statusDropdowns(book, false)}
